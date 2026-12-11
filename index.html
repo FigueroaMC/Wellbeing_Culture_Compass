@@ -11,6 +11,7 @@
             background: linear-gradient(135deg, #8F579F 0%, #47c0ef 100%);
             min-height: 100vh;
             padding: 20px;
+            color: #333;
         }
         .container {
             max-width: 900px;
@@ -47,6 +48,17 @@
             font-size: 16px;
             line-height: 1.8;
         }
+        .borrador-banner {
+            background: #fff3cd;
+            color: #7a5b00;
+            border-bottom: 2px solid #ffc107;
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .escala-leyenda { margin-top: 12px; padding-left: 0; list-style: none; }
+        .escala-leyenda li { margin-bottom: 6px; font-size: 15px; }
         .form-group { margin-bottom: 25px; }
         .form-group label {
             display: block;
@@ -90,6 +102,7 @@
             font-size: 20px;
             font-weight: 600;
         }
+        .dimension-header small { display: block; font-size: 14px; font-weight: 400; opacity: 0.9; margin-top: 4px; }
         .question-block {
             background: #f9f9f9;
             padding: 20px;
@@ -103,25 +116,27 @@
             margin-bottom: 15px;
             line-height: 1.6;
         }
-        .options-container { display: flex; gap: 15px; flex-wrap: wrap; }
+        .options-container { display: flex; gap: 12px; flex-wrap: wrap; }
         .option-label {
             display: flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            padding: 10px 15px;
+            padding: 10px 14px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             transition: all 0.3s;
             background: white;
             flex: 1;
-            min-width: 200px;
+            min-width: 180px;
+            font-size: 15px;
         }
         .option-label:hover { border-color: #47c0ef; background: #f0f8ff; }
         .option-label input[type="radio"] {
             accent-color: #8F579F;
             width: 20px;
             height: 20px;
+            flex-shrink: 0;
         }
         .option-label.selected { border-color: #8F579F; background: #f3e6f7; }
         .progress-bar {
@@ -147,101 +162,99 @@
             margin-bottom: 30px;
         }
         .global-score h2 { font-size: 48px; margin-bottom: 10px; }
-        .semaforo-container { display: flex; flex-direction: column; gap: 15px; margin: 30px 0; }
+        .semaforo-container { display: flex; flex-direction: column; gap: 12px; margin: 20px 0 30px; }
         .semaforo-item {
             display: flex;
             align-items: center;
-            padding: 15px;
+            padding: 14px 15px;
             border-radius: 10px;
-            transition: transform 0.2s;
             color: white;
         }
-        .semaforo-item:hover { transform: translateX(5px); }
-        .semaforo-critico { background: linear-gradient(to right, #ff4444, #ff6666); border-left: 6px solid #cc0000; }
-        .semaforo-riesgo { background: linear-gradient(to right, #ffaa00, #ffcc44); border-left: 6px solid #cc8800; }
-        .semaforo-desarrollo { background: linear-gradient(to right, #44aaff, #66bbff); border-left: 6px solid #0088cc; }
-        .semaforo-solido { background: linear-gradient(to right, #44ff44, #66ff66); border-left: 6px solid #00cc00; }
-        .semaforo-label { font-weight: 700; font-size: 18px; flex: 1; }
-        .semaforo-score { font-size: 24px; font-weight: 700; padding: 0 20px; }
-        .score-card {
+        .semaforo-critico { background: #d93025; }
+        .semaforo-riesgo { background: #e37400; }
+        .semaforo-desarrollo { background: #1a73e8; }
+        .semaforo-solido { background: #188038; }
+        .semaforo-label { font-weight: 700; font-size: 17px; flex: 1; }
+        .semaforo-score { font-size: 22px; font-weight: 700; padding: 0 20px; }
+        .card {
             background: #f9f9f9;
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 20px;
             border-left: 5px solid #8F579F;
+            line-height: 1.7;
         }
-        .score-card h3 { color: #8F579F; margin-bottom: 10px; }
+        .card h3 { color: #8F579F; margin-bottom: 8px; font-size: 20px; }
+        .card h4 { color: #8F579F; margin: 14px 0 6px; font-size: 16px; }
+        .card p { margin-bottom: 8px; }
         .status-badge {
             display: inline-block;
-            padding: 8px 16px;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
-            margin: 10px 0;
+            margin: 6px 0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            color: white;
         }
-        .status-critico { background: #ff4444; color: white; }
-        .status-en-riesgo { background: #ffaa00; color: white; }
-        .status-en-desarrollo { background: #44aaff; color: white; }
-        .status-sólido { background: #44ff44; color: white; }
+        .status-critico { background: #d93025; }
+        .status-en-riesgo { background: #e37400; }
+        .status-en-desarrollo { background: #1a73e8; }
+        .status-solido { background: #188038; }
+        .fila-dato { margin: 6px 0; }
+        .fila-dato strong { color: #555; }
+        .etiqueta-nivel { color: #777; font-size: 14px; }
+        .riesgo-box {
+            background: #ffebee;
+            border-left: 4px solid #d93025;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
         .alert-box {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 20px;
-            margin: 20px 0;
+            background: #ffebee;
+            border-left: 4px solid #d93025;
+            padding: 18px 20px;
+            margin: 15px 0;
             border-radius: 8px;
+            line-height: 1.7;
         }
-        .alert-box.danger { background: #ffebee; border-left-color: #f44336; }
-        .alert-box h4 { color: #d32f2f; margin-bottom: 10px; }
-        .insight-box {
-            background: #e8f4f8;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            border-left: 4px solid #0288d1;
-        }
-        .insight-box strong { color: #0288d1; }
-        .recommendation {
+        .alert-box h4 { color: #b3261e; margin-bottom: 8px; }
+        .reco {
             background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
             border: 2px solid #8F579F;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+            line-height: 1.7;
         }
-        .recommendation h4 { color: #8F579F; margin-bottom: 10px; }
-        .recommendation ul { margin-left: 20px; }
-        .recommendation li { margin-bottom: 8px; line-height: 1.6; }
-        .strategy-highlight {
-            background: #f3e6f7;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 10px 0;
-            border-left: 4px solid #8F579F;
-        }
+        .reco .reco-dim { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #8F579F; font-weight: 700; }
+        .reco h3 { color: #333; font-size: 19px; margin: 6px 0 12px; }
+        .reco p { margin-bottom: 10px; }
         .phase-box {
             background: white;
             border: 2px solid #8F579F;
             border-radius: 10px;
             padding: 20px;
             margin: 15px 0;
+            line-height: 1.7;
         }
-        .phase-box h4 { color: #8F579F; margin-bottom: 15px; font-size: 18px; }
-        .metric-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 20px 0;
-        }
-        .metric-card {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-        }
-        .metric-value { font-size: 36px; font-weight: 700; color: #8F579F; margin: 10px 0; }
-        .metric-label { color: #666; font-size: 14px; }
+        .phase-box h4 { margin-bottom: 12px; font-size: 18px; }
+        .phase-item { margin-bottom: 14px; }
+        .phase-item:last-child { margin-bottom: 0; }
+        .phase-item .phase-dim { font-weight: 700; color: #8F579F; }
+        .phase-item ul { margin: 4px 0 0 20px; }
+        .matriz-item { margin-bottom: 12px; line-height: 1.7; }
+        .matriz-item strong { color: #8F579F; }
+        .tabla-wrap { overflow-x: auto; margin: 15px 0; }
+        table.metricas { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+        table.metricas th { background: #8F579F; color: white; text-align: left; padding: 10px; }
+        table.metricas td { border-bottom: 1px solid #e0e0e0; padding: 10px; vertical-align: top; }
+        table.metricas tr:nth-child(even) td { background: #faf7fb; }
+        sup.nota { color: #8F579F; font-weight: 700; font-size: 11px; }
+        .notas { margin-top: 30px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 12px; color: #777; line-height: 1.6; }
+        .notas p { margin-bottom: 3px; }
         .footer {
             background: #f0f0f0;
             padding: 20px;
@@ -250,18 +263,21 @@
             font-size: 14px;
         }
         @media print {
-            body { background: white; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
             .btn, .print-hint { display: none; }
+            .card, .reco, .phase-box, .alert-box, .semaforo-item { break-inside: avoid; }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <div id="borradorBanner" class="borrador-banner hidden">BORRADOR PARA REVISIÓN — este formulario no guarda respuestas ni envía avisos</div>
         <div class="header">
             <div class="brand">Paradigma B</div>
             <div class="subtitle">Una nueva visión del Bienestar Organizacional</div>
             <h1>Wellbeing Culture Compass</h1>
-            <p class="subtitle">Evalúa la cultura de bienestar en tu organización</p>
+            <p class="subtitle">Evalúa la cultura de bienestar en tu organización.</p>
         </div>
 
         <div id="userDataSection" class="content">
@@ -270,7 +286,7 @@
                 <p>Bienvenido/a al Wellbeing Culture Compass de Paradigma B. Esta evaluación te permitirá diagnosticar qué tanto se ha integrado el bienestar en la cultura de tu empresa utilizando nuestro Framework PB-6.</p>
                 <p style="margin-top: 10px;">Por favor, completa tus datos para comenzar:</p>
             </div>
-            
+
             <div class="form-group">
                 <label>Nombre completo *</label>
                 <input type="text" id="nombre" required>
@@ -303,13 +319,14 @@
 
         <div id="assessmentSection" class="content hidden">
             <div class="intro-text">
-                <p><strong>Instrucciones:</strong> Evalúa las siguientes afirmaciones según tu percepción actual en la empresa, aplicando nuestro Framework PB-6.</p>
+                <p><strong>Instrucciones:</strong> Evalúa las siguientes afirmaciones según tu percepción actual en la empresa y aplicando nuestro Framework PB-6.</p>
+                <ul class="escala-leyenda" id="escalaLeyenda"></ul>
             </div>
             <div class="progress-bar">
                 <div class="progress-fill" id="progressBar"></div>
             </div>
             <p style="text-align: center; color: #666; margin-bottom: 30px;">
-                Pregunta <span id="currentQuestion">0</span> de <span id="totalQuestions">29</span>
+                Pregunta <span id="currentQuestion">0</span> de <span id="totalQuestions">30</span>
             </p>
             <div id="questionsContainer"></div>
             <button class="btn" onclick="generarReporte()">Generar Reporte de Resultados</button>
@@ -339,141 +356,344 @@
         const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmb3JzbnBleHRhY3NqbHZ5a3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3Nzg1NzMsImV4cCI6MjEwNTM1NDU3M30.DCUCHGuPJR6K9kSRG0W4rf7VafUSZ4DyHjj2nvzGBvY";
         const TABLA = "leads_compass";
         const CAL_URL = "https://cal.com/paradigmab/conoce-nuestro-portafolio";
+        /* En modo borrador no se guarda nada en Supabase ni se envían avisos.
+           Antes de publicar, cambiar a false. */
+        const MODO_BORRADOR = false;
+        const VERSION_INSTRUMENTO = "v2-4niveles";
 
         let userData = {};
         let responses = {};
-        
+
+        /* ============ ESCALA ============ */
+        const ESCALA = [
+            { value: 0, label: "No implementado", desc: "No existe ninguna práctica, programa o política." },
+            { value: 1, label: "Acciones aisladas", desc: "Hay iniciativas puntuales o esporádicas (una charla, una campaña, una fecha especial), sin continuidad ni responsable." },
+            { value: 2, label: "Implementado de forma parcial", desc: "Existe un programa o proceso formal, pero no llega a todos los colaboradores o no se sostiene en el tiempo." },
+            { value: 3, label: "Implementado de forma completa y sostenida", desc: "Es parte de la forma de operar: llega a todos, tiene responsable y presupuesto, y se mide." }
+        ];
+        const PUNTOS_MAX = 3;
+
+        /* ============ FUENTES (se muestran como nota al pie solo si el reporte las usa) ============ */
+        const FUENTES = {
+            MHI: "McKinsey Health Institute, encuesta global a más de 30.000 personas en 30 países (2023).",
+            IBI: "Integrated Benefits Institute, análisis sobre beneficios y ausentismo (2023).",
+            SISAT: "Reglamento de los Servicios Integrales de Salud en el Trabajo (SISAT), Ecuador.",
+            WTW: "Willis Towers Watson, Wellbeing Diagnostic Survey (2024).",
+            MCK: "McKinsey & Company, investigación sobre desarrollo y retención de talento.",
+            CDC: "Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC), datos de gasto en salud."
+        };
+
+        /* ============ FRAMEWORK PB-6 ============ */
         const dimensions = {
             liderazgo: {
                 name: "Liderazgo y Propósito",
-                questions: [
-                    "Los Líderes a través de su direccionamiento, comunicación e interacción con sus equipos crean condiciones seguras para que el empleado se sienta incluido, con seguridad para aprender, con seguridad para contribuir y con seguridad para innovar.",
-                    "La organización tiene definido un propósito que inspira y conecta emocionalmente con los empleados.",
-                    "Hay coherencia entre los comportamientos de los líderes y los valores corporativos, por lo tanto, son percibidos como modelos para seguir.",
-                    "Los líderes conducen sus decisiones teniendo en cuenta los intereses de la empresa y el bienestar de sus empleados."
-                ]
+                items: [
+                    { texto: "Los líderes, a través de sus directrices, comunicación y comportamientos, crean las condiciones cotidianas para que sus colaboradores se sientan incluidos, con seguridad para aprender, para aplicar lo que saben y con la confianza para cambiar procesos o presentar ideas nuevas.", elemento: "Seguridad psicológica en los equipos" },
+                    { texto: "La organización tiene definido un propósito que inspira y conecta emocionalmente con los empleados.", elemento: "Propósito que inspira y conecta" },
+                    { texto: "Hay coherencia entre los comportamientos de los líderes y los valores corporativos; por lo tanto, ellos son percibidos como modelos a seguir.", elemento: "Coherencia entre líderes y valores" },
+                    { texto: "Los líderes conducen sus decisiones teniendo en cuenta tanto los intereses de la empresa como el bienestar de sus empleados.", elemento: "Decisiones que equilibran negocio y bienestar" },
+                    { texto: "Los líderes delegan, otorgan autonomía, dan retroalimentación frecuente y se ocupan de desarrollar a sus equipos directos.", elemento: "Delegación, autonomía, retroalimentación y desarrollo del equipo" }
+                ],
+                impacto: "El liderazgo está funcionando como un cuello de botella: las decisiones se concentran arriba, la gente deja de proponer y los problemas llegan tarde a quien puede resolverlos. Cuando eso pasa, cualquier programa de bienestar se percibe como un discurso que el día a día contradice.",
+                riesgo: "Que tu mejor gente se vaya por su jefe directo, no por la empresa, y que el resto se quede pero deje de aportar ideas, de advertir errores y de esforzarse más allá de lo mínimo.",
+                recomendacion: {
+                    titulo: "Medir y gestionar a los líderes por cómo lideran, no solo por lo que entregan",
+                    que: "Evaluar y gestionar a los líderes también por su forma de liderar, con un peso real en su evaluación de desempeño y en las decisiones de promoción.",
+                    retorno: "Un líder que delega y da retroalimentación libera tiempo de decisión, reduce los errores que se detectan tarde y retiene al talento que más cuesta reemplazar. La cultura de cada equipo, que el jefe directo construye o deteriora todos los días, es lo que más pesa en que las personas se atrevan a hablar, proponer y advertir problemas.[[MHI]]",
+                    medicion: "Índice de liderazgo por equipo (evaluación ascendente), cruzado con la rotación voluntaria de cada equipo."
+                },
+                fase1: { accion: "Medir cómo perciben los equipos a sus líderes y llevar esos resultados a la alta dirección.", metrica: "Porcentaje de líderes con evaluación ascendente favorable." },
+                fase2: { proceso: "Un ciclo semestral de evaluación ascendente, con plan de desarrollo individual para cada líder que no alcance el estándar.", practica: "Conversaciones uno a uno mensuales entre cada líder y sus colaboradores directos, con agenda de desarrollo y no solo de tareas." },
+                fase3: "Formar a los líderes mejor evaluados como mentores de los líderes nuevos.",
+                metrica: {
+                    indicador: "Índice de liderazgo (evaluación ascendente) y rotación voluntaria por equipo.",
+                    meta: "Subir 10% el índice de liderazgo frente a la medición inicial.",
+                    metaSolida: "Sostener el índice de liderazgo en su nivel actual en todos los equipos.",
+                    frecuencia: "Semestral (índice) y trimestral (rotación).",
+                    siNoActua: "Los equipos con peor liderazgo seguirán concentrando la rotación, y cada salida de alguien clave cuesta meses de productividad, conocimiento que se va con la persona y un proceso de selección que vuelve a empezar."
+                }
             },
             saludMental: {
                 name: "Salud Mental",
-                questions: [
-                    "La empresa dispone de algún sistema para monitorear la salud mental de sus empleados.",
-                    "La empresa educa y capacita permanentemente (no solo en fechas especiales) a sus colaboradores sobre señales, síntomas, protocolos de detección y formas de obtener ayuda especializada.",
-                    "La empresa dispone de recursos propios o a través de terceros para atender la salud mental (psicólogos, terapeutas, psiquiatras, aplicaciones u otros).",
-                    "La empresa cuenta con embajadores internos certificados en Primeros Auxilios Psicológicos.",
-                    "La empresa ha creado espacios seguros para derribar estigmas y hablar abiertamente sobre la salud mental y padecimientos relacionados."
-                ]
+                items: [
+                    { texto: "La empresa dispone de un programa formal para monitorear la salud mental de sus empleados.", elemento: "Monitoreo formal de la salud mental" },
+                    { texto: "La empresa educa y capacita permanentemente a sus colaboradores sobre señales, síntomas y protocolos de detección de enfermedades o patologías dentro del espectro mental.", elemento: "Educación permanente en señales, síntomas y detección" },
+                    { texto: "La empresa dispone o facilita ayuda de especialistas para atender la salud mental (psicólogos, terapeutas, psiquiatras, aplicaciones u otros).", elemento: "Acceso a ayuda especializada" },
+                    { texto: "La empresa cuenta con embajadores internos certificados en Primeros Auxilios Psicológicos, capaces de dar primera respuesta a una crisis emocional.", elemento: "Embajadores certificados en Primeros Auxilios Psicológicos" },
+                    { texto: "La empresa ha creado las condiciones para eliminar internamente los estigmas o prejuicios que impiden hablar con confianza sobre la salud mental y los padecimientos relacionados.", elemento: "Condiciones para hablar sin estigma" }
+                ],
+                impacto: "La salud mental está quedando en manos de cada persona y de lo que cada líder intuye. Eso se traduce en ausencias que nadie conecta con su causa real, en personas que están presentes pero sin capacidad de concentrarse, y en una exposición legal creciente frente a lo que ya exige la normativa.",
+                riesgo: "Que una crisis emocional dentro de la empresa no tenga a nadie preparado para responder, y que la empresa se entere del problema cuando ya es una baja médica, una renuncia o un caso grave.",
+                recomendacion: {
+                    titulo: "Pasar de recursos sueltos a un programa formal de salud mental con primera respuesta interna",
+                    que: "Formalizar un programa de salud mental que integre la prevención, el acceso a atención especializada y una capacidad interna de primera respuesta.",
+                    retorno: "El ausentismo y el presentismo por causas emocionales no aparecen como una línea en el estado de resultados, pero se pagan cada mes en productividad. De todos los beneficios que una empresa puede ofrecer, los de salud mental son los que más se asocian con una reducción real del ausentismo.[[IBI]] Además, en Ecuador el programa de cuidado de la salud mental ya es obligatorio para toda empresa, sin importar su tamaño.[[SISAT]]",
+                    medicion: "Días de ausentismo por causas de salud mental y porcentaje de colaboradores que usan el apoyo disponible."
+                },
+                fase1: { accion: "Cerrar la brecha frente a lo que exige el SISAT y crear una primera capacidad interna de respuesta ante crisis emocionales.", metrica: "Porcentaje de áreas o turnos con al menos un embajador certificado." },
+                fase2: { proceso: "Un protocolo de detección, derivación y seguimiento de casos, con responsables claros y confidencialidad garantizada.", practica: "Una medición periódica de riesgo psicosocial cuyos resultados se convierten en un plan de acción por área." },
+                fase3: "Integrar los indicadores de salud mental al tablero de gestión de RR. HH. y de la alta dirección.",
+                metrica: {
+                    indicador: "Días de ausentismo por causas de salud mental.",
+                    meta: "Reducir 10% los días de ausentismo por causas de salud mental frente a la línea base.",
+                    metaSolida: "Mantener los días de ausentismo por salud mental en su nivel actual o por debajo.",
+                    frecuencia: "Mensual.",
+                    siNoActua: "Las ausencias por estrés, ansiedad o agotamiento seguirán creciendo sin que nadie las vea venir, la carga recaerá sobre los que se quedan y la empresa quedará expuesta ante una inspección del Ministerio del Trabajo."
+                }
             },
             bienestarFinanciero: {
                 name: "Bienestar Financiero",
-                questions: [
-                    "La empresa ha realizado un estudio integral sobre la situación económica y financiera de sus colaboradores.",
-                    "La empresa tiene programas de educación financiera que incluyen seguimiento personalizado.",
-                    "La empresa prioriza beneficios que impulsan el crecimiento personal y profesional del empleado, en lugar de incrementar sus niveles de endeudamiento.",
-                    "La empresa tiene políticas de sueldos y remuneraciones que se fundamentan en la transparencia, competitividad con el mercado y equidad salarial.",
-                    "La empresa dispone por cuenta propia o través de terceros de productos financieros tales como: ahorro programado, fondos de retiro y fondos de inversión para sus colaboradores."
-                ]
+                items: [
+                    { texto: "La empresa tiene un estudio integral sobre la situación económica y financiera de sus colaboradores.", elemento: "Estudio integral de la situación financiera de los colaboradores" },
+                    { texto: "La empresa tiene programas (no charlas sueltas) de educación financiera que incluyen seguimiento personalizado.", elemento: "Programas de educación financiera con seguimiento personalizado" },
+                    { texto: "La empresa otorga beneficios que impulsan el bienestar personal y profesional del empleado, en lugar de beneficios que incrementen sus niveles de endeudamiento.", elemento: "Beneficios que impulsan el bienestar y no el endeudamiento" },
+                    { texto: "La empresa ha establecido sus políticas de sueldos, remuneraciones e incentivos con base en estudios salariales y prácticas de mercado; por lo tanto, son competitivas.", elemento: "Remuneración competitiva basada en estudios de mercado" },
+                    { texto: "La empresa ofrece a sus empleados, por cuenta propia o a través de terceros, productos financieros tales como ahorro programado, fondos de retiro y fondos de inversión.", elemento: "Productos de ahorro, retiro e inversión" }
+                ],
+                impacto: "Las finanzas personales de los colaboradores están entrando a trabajar con ellos. Una persona endeudada piensa en cómo llegar a fin de mes mientras opera, atiende clientes o toma decisiones, y es la primera en irse por una diferencia salarial pequeña.",
+                riesgo: "Perder gente valiosa por diferencias salariales mínimas con otras empresas, y tener equipos donde el estrés por deudas se convierte en errores, ausencias y conflictos.",
+                recomendacion: {
+                    titulo: "Diagnosticar la salud financiera real de los colaboradores antes de diseñar beneficios",
+                    que: "Conocer la situación financiera real de los colaboradores antes de invertir en beneficios, y redirigir esa inversión hacia lo que de verdad reduce su estrés financiero.",
+                    retorno: "La empresa deja de gastar en beneficios que nadie valora o que aumentan la deuda, y concentra la inversión donde reduce rotación y ausentismo. La brecha suele ser grande: la mayoría de las personas dice que su principal preocupación es financiera, mientras pocas empresas lo tratan como una prioridad.[[WTW]]",
+                    medicion: "Porcentaje de colaboradores con estrés financiero alto y participación en el programa de seguimiento."
+                },
+                fase1: { accion: "Medir la situación financiera de los colaboradores e identificar a quienes están en riesgo alto.", metrica: "Porcentaje de colaboradores con estrés financiero alto." },
+                fase2: { proceso: "Un programa anual de educación financiera con asesoría personalizada para los colaboradores en riesgo alto.", practica: "Una revisión anual de la competitividad salarial frente al mercado, con ajustes según los resultados." },
+                fase3: "Sumar productos de ahorro programado o fondos de retiro con aporte de la empresa.",
+                metrica: {
+                    indicador: "Porcentaje de colaboradores con estrés financiero alto.",
+                    meta: "Reducir 10% el porcentaje de colaboradores con estrés financiero alto.",
+                    metaSolida: "Mantener el porcentaje de colaboradores con estrés financiero alto en su nivel actual o por debajo.",
+                    frecuencia: "Semestral.",
+                    siNoActua: "Los beneficios seguirán costando sin generar retención, la gente seguirá buscando préstamos y adelantos, y la empresa solo podrá retener a su gente con salario, algo que otra empresa siempre puede superar pagando un poco más."
+                }
             },
             desarrolloProfesional: {
                 name: "Desarrollo Profesional",
-                questions: [
-                    "La empresa tiene un sistema para monitorear y gestionar la contribución y el desempeño de sus colaboradores.",
-                    "La empresa ha institucionalizada las prácticas de feedback, feedforward y de reconocimiento.",
-                    "La empresa ha implementados rutas de carrera, planes de sucesión y programas de desarrollo diferenciados para talentos destacados.",
-                    "La empresa cuenta con Academias Corporativas y Sistemas de Gestión del Conocimiento que aseguren el aprendizaje significativo y el desarrollo de nuevas habilidades.",
-                    "La empresa tiene prácticas de movilidad interna o externa."
-                ]
+                items: [
+                    { texto: "La empresa tiene un sistema para definir metas individuales, monitorear y evaluar el desempeño de sus colaboradores.", elemento: "Gestión del desempeño con metas individuales" },
+                    { texto: "La empresa ha institucionalizado las prácticas de reconocimiento de forma pública y privada.", elemento: "Reconocimiento público y privado institucionalizado" },
+                    { texto: "La empresa ha implementado rutas de carrera, planes de sucesión y programas de desarrollo diferenciados para empleados con resultados destacados.", elemento: "Rutas de carrera, sucesión y desarrollo para empleados destacados" },
+                    { texto: "La empresa cuenta con academias corporativas que aseguren el aprendizaje de nuevas habilidades, que el conocimiento permanezca en la empresa y que esté al alcance de todos los colaboradores.", elemento: "Academia corporativa y conocimiento al alcance de todos" },
+                    { texto: "La empresa tiene prácticas de movilidad interna y externa (movimientos entre áreas o incluso de ubicación geográfica).", elemento: "Movilidad interna y externa" }
+                ],
+                impacto: "Las personas no ven hacia dónde pueden crecer dentro de la empresa. Cuando el único camino visible es salir, la empresa se convierte en una escuela que forma talento para otras empresas.",
+                riesgo: "Que el talento en el que más invertiste se vaya a otra empresa justo cuando empieza a dar resultados, porque nadie le mostró un siguiente paso dentro de la empresa.",
+                recomendacion: {
+                    titulo: "Hacer visibles las rutas de crecimiento y cubrir vacantes primero con talento interno",
+                    que: "Hacer visibles las rutas de crecimiento dentro de la empresa y darle prioridad al talento interno al cubrir vacantes.",
+                    retorno: "Cada vacante cubierta internamente cuesta menos, se cubre más rápido y la persona llega productiva desde el primer día. La falta de desarrollo y de avance profesional es la razón más citada cuando las personas explican por qué renunciaron.[[MCK]]",
+                    medicion: "Porcentaje de vacantes cubiertas con talento interno y rotación voluntaria de colaboradores con alto desempeño."
+                },
+                fase1: { accion: "Identificar al talento clave y asegurar que vea un siguiente paso dentro de la empresa.", metrica: "Rotación voluntaria de colaboradores con alto desempeño." },
+                fase2: { proceso: "Un proceso de planes de sucesión para los cargos críticos, revisado cada año.", practica: "Toda vacante se publica primero internamente." },
+                fase3: "Convertir la academia corporativa en el canal principal de preparación para los cargos de sucesión.",
+                metrica: {
+                    indicador: "Rotación voluntaria de colaboradores con alto desempeño.",
+                    meta: "Reducir 10% la rotación voluntaria de colaboradores con alto desempeño.",
+                    metaSolida: "Sostener o aumentar el porcentaje de vacantes cubiertas con talento interno.",
+                    frecuencia: "Trimestral.",
+                    siNoActua: "Cada renuncia de alguien con alto desempeño obliga a reclutar, capacitar y esperar meses a que el reemplazo rinda igual, mientras el conocimiento que se fue ya trabaja para otra empresa."
+                }
             },
             energiaVital: {
                 name: "Energía Vital",
-                questions: [
-                    "La empresa tiene un sistema de monitoreo y vigilancia de la salud que integra oportunamente los resultados de exámenes ocupacionales, resultados de morbilidad y metas de salud de sus empleados.",
-                    "La empresa tiene un sistema para monitorear y detectar patrones que afecten la calidad de descanso y sueño de los empleados.",
-                    "Además de las conocidas pausas activas, la empresa cuenta con recursos propios o de terceros para activar permanentemente el ejercicio físico.",
-                    "Además, de la semana de la salud. La empresa provee asesoría nutricional y educación sobre hábitos alimenticios a nivel preventivo y para empleados que ya tienen un diagnóstico.",
-                    "La empresa educa de forma permanente sobre señales, síntomas y formas de prevención de enfermedades metabólicas, cardiovasculares, autoinmunes y otras."
-                ]
+                descripcion: "Higiene del sueño, ejercicio físico y nutrición saludable",
+                items: [
+                    { texto: "La empresa tiene un sistema de monitoreo y vigilancia de la salud que integra oportunamente los resultados de exámenes ocupacionales, resultados de morbilidad y metas de salud de sus empleados.", elemento: "Vigilancia de salud integrada (exámenes, morbilidad y metas)" },
+                    { texto: "La empresa tiene un sistema para monitorear y detectar patrones que afecten la calidad del descanso y del sueño de los empleados.", elemento: "Monitoreo del descanso y el sueño" },
+                    { texto: "Además de las conocidas pausas activas, la empresa cuenta con recursos propios o de terceros para activar permanentemente el ejercicio físico dentro y fuera de la empresa.", elemento: "Activación física permanente dentro y fuera de la empresa" },
+                    { texto: "Además de la semana de la salud, la empresa provee asesoría nutricional y educación sobre hábitos alimenticios, tanto a nivel preventivo como para empleados que ya tienen una enfermedad diagnosticada.", elemento: "Asesoría nutricional preventiva y especializada" },
+                    { texto: "La empresa educa de forma permanente sobre señales, síntomas y formas de prevención y tratamiento de enfermedades metabólicas, cardiovasculares, autoinmunes, degenerativas y otras.", elemento: "Educación en prevención y tratamiento de enfermedades" }
+                ],
+                impacto: "La salud física de los colaboradores se está gestionando como un trámite: exámenes que se archivan, campañas de una semana y pausas activas que no cambian hábitos. El problema aparece después, en incapacidades, enfermedades crónicas y personas que ya no rinden igual.",
+                riesgo: "Que los resultados de los exámenes médicos sigan archivados mientras los factores de riesgo avanzan, hasta convertirse en incapacidades prolongadas o enfermedades crónicas en personas clave.",
+                recomendacion: {
+                    titulo: "Convertir los exámenes ocupacionales en un sistema de seguimiento de riesgos",
+                    que: "Convertir los resultados de los exámenes ocupacionales en un sistema de seguimiento de los colaboradores en riesgo.",
+                    retorno: "La empresa ya paga por esos exámenes; usarlos para prevenir es la forma más económica de reducir incapacidades. La mayor parte del gasto en salud se concentra en enfermedades crónicas, muchas de ellas prevenibles.[[CDC]]",
+                    medicion: "Porcentaje de colaboradores con factores de riesgo que tienen un plan de seguimiento activo, y días de ausentismo por enfermedad común."
+                },
+                fase1: { accion: "Usar los resultados de los exámenes ocupacionales para identificar a los colaboradores en riesgo.", metrica: "Porcentaje de colaboradores en riesgo con plan de seguimiento activo." },
+                fase2: { proceso: "Un protocolo de seguimiento de hallazgos médicos con citas de control, asesoría nutricional y revisión de las causas.", practica: "Actividad física integrada a la jornada laboral, no solo como campaña o fecha especial." },
+                fase3: "Incorporar la gestión del sueño y el descanso, incluyendo la revisión de turnos y cargas de trabajo.",
+                metrica: {
+                    indicador: "Días de ausentismo por enfermedad común.",
+                    meta: "Reducir 8% los días de ausentismo por enfermedad común frente a la línea base.",
+                    metaSolida: "Mantener los días de ausentismo por enfermedad común en su nivel actual o por debajo.",
+                    frecuencia: "Mensual.",
+                    siNoActua: "Los factores de riesgo que hoy se detectan en los exámenes se convertirán en incapacidades largas, mayor siniestralidad en el seguro médico y personas que dejan de rendir mucho antes de lo esperado."
+                }
             },
             sostenibilidad: {
                 name: "Sostenibilidad",
-                questions: [
-                    "La empresa cuenta con una estrategia de bienestar que tiene la misma relevancia que la estrategia de negocio, por lo tanto, cuenta con respaldo de la alta dirección, tiene estructura, tecnología, presupuesto y equipo de trabajo.",
-                    "La empresa está comprometida con la equidad de género, con garantizar espacios de trabajo seguros y libres de cualquier forma de violencia, discriminación y acoso.",
-                    "La empresa tiene un código de principios de negocio difundido entre sus grupos de interés.",
-                    "La empresa practica las 3R: reciclaje, reducción y reutilización y además promueve formas de consumo consciente entre sus colaboradores especialmente de aquellos recursos no renovables.",
-                    "La empresa tiene programas de voluntariado comprometidos con una causa ambiental o social de largo plazo (no para fechas especiales)."
-                ]
+                items: [
+                    { texto: "La empresa cuenta con una estrategia sólida de bienestar y su respectivo sistema de gobernanza; por lo tanto, hay políticas claras, respaldo de la alta dirección, procesos, estructura, tecnología, presupuesto, un equipo de trabajo que goza de autonomía y sistemas de comunicación.", elemento: "Estrategia y gobernanza del bienestar" },
+                    { texto: "La empresa está comprometida con la equidad de género y con garantizar espacios de trabajo seguros y libres de cualquier forma de violencia, discriminación y acoso.", elemento: "Equidad de género y espacios seguros" },
+                    { texto: "La empresa tiene un código de principios de negocio difundido entre todos sus grupos de interés (empleados, accionistas, proveedores, comunidades, gobierno, clientes, competidores).", elemento: "Código de principios difundido a todos los grupos de interés" },
+                    { texto: "La empresa practica las 3R (reciclaje, reducción y reutilización de materiales), tiene un programa de gestión de desechos y además promueve formas de consumo responsable, especialmente de los recursos no renovables.", elemento: "3R, gestión de desechos y consumo responsable" },
+                    { texto: "La empresa tiene o participa en programas de voluntariado con visión y compromiso de largo plazo, y no solo para fechas especiales.", elemento: "Voluntariado de largo plazo" }
+                ],
+                impacto: "El bienestar no tiene una estructura que lo sostenga: depende de la voluntad de una persona o de un presupuesto que se recorta al primer ajuste. Lo que se logra en las otras dimensiones queda expuesto a desaparecer con el próximo cambio de prioridades.",
+                riesgo: "Que todo lo que se invierta en bienestar se pierda con el primer recorte o cambio de gerencia, porque no hay estrategia, presupuesto ni responsable que lo sostenga.",
+                recomendacion: {
+                    titulo: "Gobernar el bienestar como cualquier otra línea estratégica del negocio",
+                    que: "Darle al bienestar la misma gobernanza que a cualquier línea estratégica del negocio: estrategia aprobada, responsable, presupuesto e indicadores.",
+                    retorno: "Sin gobernanza, cada acción de bienestar es un gasto que se repite cada año sin acumular resultados. Con gobernanza, la inversión se puede medir, defender y ajustar. Todavía son pocas las empresas que tratan el bienestar como parte central de su estrategia de capital humano, aunque muchas planean hacerlo en los próximos años.[[WTW]]",
+                    medicion: "Porcentaje de acciones del plan de bienestar ejecutadas según cronograma y presupuesto."
+                },
+                fase1: { accion: "Llevar este diagnóstico a la alta dirección y asignar un responsable del bienestar con poder de decisión.", metrica: "Estrategia de bienestar aprobada, con presupuesto y responsable asignados." },
+                fase2: { proceso: "Un comité de bienestar con revisión trimestral de indicadores ante la alta dirección.", practica: "Rendición de cuentas periódica de los resultados del plan a toda la organización." },
+                fase3: "Integrar criterios de bienestar, equidad y gestión ambiental en la evaluación de proveedores y socios.",
+                metrica: {
+                    indicador: "Porcentaje de ejecución del plan de bienestar (cronograma y presupuesto).",
+                    meta: "Ejecutar al menos 80% del plan de bienestar del año.",
+                    metaSolida: "Ejecutar al menos 90% del plan de bienestar del año.",
+                    frecuencia: "Trimestral.",
+                    siNoActua: "Cada año se volverá a empezar de cero: nuevas actividades, nuevos presupuestos y ningún resultado acumulado que demostrar ante la alta dirección."
+                }
             }
         };
-        
+        const ORDEN = ["liderazgo", "saludMental", "bienestarFinanciero", "desarrolloProfesional", "energiaVital", "sostenibilidad"];
+
+        /* ============ MATRIZ DE INTERCONEXIÓN (pares de dimensiones) ============ */
+        const INTERCONEXION = {
+            "liderazgo|saludMental": "Líderes que no generan confianza elevan el estrés del equipo, y un equipo agotado emocionalmente deja de proponer y de advertir problemas, lo que vuelve más controlador al líder. El círculo se alimenta solo.",
+            "liderazgo|bienestarFinanciero": "Cuando la gente está presionada por sus finanzas, necesita líderes que expliquen las decisiones de compensación con transparencia; si el liderazgo falla, cada ajuste salarial se lee como una injusticia y la desconfianza crece.",
+            "liderazgo|desarrolloProfesional": "El desarrollo de las personas depende de que su jefe delegue y dé retroalimentación. Si el líder no lo hace, no hay ruta de carrera que funcione, y los mejores se van a buscar el crecimiento que no encuentran.",
+            "liderazgo|energiaVital": "Líderes que no cuidan la carga de trabajo producen jornadas largas, mal descanso y menos energía; un equipo cansado rinde menos, y eso empuja al líder a exigir todavía más.",
+            "liderazgo|sostenibilidad": "Sin líderes que crean en el bienestar, la estrategia se queda en el papel; y sin estrategia, nada obliga a los líderes a cambiar su forma de liderar.",
+            "saludMental|bienestarFinanciero": "Las deudas son una de las fuentes de ansiedad más frecuentes, y la ansiedad lleva a peores decisiones financieras. El estrés emocional y el estrés financiero se refuerzan mutuamente.",
+            "saludMental|desarrolloProfesional": "Las personas emocionalmente agotadas no tienen espacio para aprender ni para asumir retos, y la falta de perspectiva de crecimiento alimenta la frustración y el desgaste.",
+            "saludMental|energiaVital": "El agotamiento mental afecta el sueño, la alimentación y la actividad física, y un cuerpo cansado tiene menos recursos para manejar el estrés. Es el camino más directo al desgaste generalizado.",
+            "saludMental|sostenibilidad": "Sin gobernanza, la salud mental se atiende solo cuando hay una crisis visible, y cada crisis desordena todavía más la planificación del bienestar.",
+            "bienestarFinanciero|desarrolloProfesional": "Sin crecimiento profesional no hay crecimiento de ingresos, y sin estabilidad económica la persona termina aceptando cualquier oferta externa que pague un poco más.",
+            "bienestarFinanciero|energiaVital": "El estrés financiero afecta el sueño y los hábitos de alimentación, y los problemas de salud generan gastos que profundizan la deuda.",
+            "bienestarFinanciero|sostenibilidad": "Sin una estrategia que priorice, los beneficios se eligen por costumbre o por presión, y suelen ser los que menos ayudan a la situación financiera real de la gente.",
+            "desarrolloProfesional|energiaVital": "Las personas sin energía física no rinden en sus procesos de formación ni asumen nuevas responsabilidades, y la falta de perspectivas reduce la motivación para cuidarse.",
+            "desarrolloProfesional|sostenibilidad": "Sin gobernanza, las rutas de carrera y los planes de sucesión dependen de la buena voluntad de cada gerente y se abandonan apenas cambian las prioridades.",
+            "energiaVital|sostenibilidad": "Sin estrategia ni presupuesto, la salud física se reduce a la semana de la salud y a las pausas activas, y los factores de riesgo siguen creciendo sin seguimiento."
+        };
+
+        /* ============ INTERPRETACIÓN ============ */
+        const INTERPRETACION_DIMENSION = {
+            "CRÍTICO": "Dimensión desatendida que requiere intervención inmediata.",
+            "EN RIESGO": "Necesita atención prioritaria.",
+            "EN DESARROLLO": "Requiere trabajo permanente para llegar a un nivel óptimo.",
+            "SÓLIDO": "Mantener, optimizar, innovar y no descuidar lo que se ha ganado."
+        };
+        const INTERPRETACION_GLOBAL = {
+            "CRISIS ORGANIZACIONAL": "Varias dimensiones están en estado crítico al mismo tiempo. El bienestar no está funcionando como sistema: lo que existe son esfuerzos sueltos que no alcanzan a sostener a la gente. Este resultado ya no es una conversación de Recursos Humanos; es una conversación de la alta dirección.",
+            "OPORTUNIDAD DE TRANSFORMACIÓN": "Hay una base sobre la cual construir, pero todavía no hay una estrategia. Es el momento de dejar de sumar actividades y empezar a ordenar prioridades: pocas acciones, bien elegidas y medidas.",
+            "CULTURA EN CONSTRUCCIÓN": "Los fundamentos están puestos. Lo que falta es consistencia: que lo que funciona en algunos equipos o en algunas temporadas se vuelva la forma de operar en toda la empresa, y que la estrategia de bienestar empiece a demostrar su impacto en el negocio.",
+            "CULTURA MADURA": "El bienestar ya forma parte de la cultura. El reto ahora es otro: demostrar con números cómo esta estrategia suma a los indicadores que le importan al CEO, al CFO y a los accionistas. A este nivel, el presupuesto se sustenta calculando el retorno (ROI) y el valor (VOI) de cada acción del plan de trabajo."
+        };
+        const ALERTAS = [
+            { condicion: c => c.includes("liderazgo") && c.includes("saludMental"),
+              titulo: "Liderazgo + Salud Mental",
+              texto: "Riesgo de fuga de talento y de crisis de salud mental al mismo tiempo. Cuando el liderazgo no genera confianza y no hay una red de apoyo emocional, las personas no piden ayuda: se van o se enferman. Hay que intervenir en las dos dimensiones a la vez." },
+            { condicion: c => c.includes("bienestarFinanciero") && c.includes("desarrolloProfesional"),
+              titulo: "Bienestar Financiero + Desarrollo Profesional",
+              texto: "Colaboradores sin perspectiva de crecimiento ni estabilidad económica. Es la combinación que más empuja a aceptar cualquier oferta externa: no queda una razón económica ni profesional para quedarse." },
+            { condicion: c => c.includes("energiaVital") && c.includes("saludMental"),
+              titulo: "Energía Vital + Salud Mental",
+              texto: "Agotamiento físico y mental generalizado. Cuando el cuerpo y la mente se desgastan al mismo tiempo, el compromiso cae rápido y aumentan los errores, las ausencias y los accidentes." },
+            { condicion: c => c.includes("sostenibilidad") && c.length > 1,
+              titulo: "Sostenibilidad + otras dimensiones críticas",
+              texto: "Insostenibilidad del programa de bienestar. Hay dimensiones críticas que atender y no existe una estructura que garantice que lo que se haga dure. Sin gobernanza, cualquier mejora será temporal." }
+        ];
+
+        /* ============ UTILIDADES ============ */
+        function esc(s) {
+            return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+        }
+        function estadoDimension(pct) {
+            if (pct <= 40) return "CRÍTICO";
+            if (pct <= 65) return "EN RIESGO";
+            if (pct <= 80) return "EN DESARROLLO";
+            return "SÓLIDO";
+        }
+        function nivelGlobal(pct) {
+            if (pct <= 35) return "CRISIS ORGANIZACIONAL";
+            if (pct <= 55) return "OPORTUNIDAD DE TRANSFORMACIÓN";
+            if (pct <= 75) return "CULTURA EN CONSTRUCCIÓN";
+            return "CULTURA MADURA";
+        }
+        function claseEstado(status) {
+            return status.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ /g, "-");
+        }
+        function etiquetaNivel(valor) {
+            return ESCALA.find(e => e.value === valor).label;
+        }
+        /* Notas al pie: numeradas en el orden en que aparecen en el reporte */
+        let notasUsadas = [];
+        function conNotas(texto) {
+            return esc(texto).replace(/\[\[(\w+)\]\]/g, (_, clave) => {
+                let n = notasUsadas.indexOf(clave);
+                if (n === -1) { notasUsadas.push(clave); n = notasUsadas.length - 1; }
+                return `<sup class="nota">${n + 1}</sup>`;
+            });
+        }
+
+        /* ============ FLUJO DEL FORMULARIO ============ */
         function comenzarEvaluacion() {
             const nombre = document.getElementById('nombre').value.trim();
             const cargo = document.getElementById('cargo').value.trim();
             const empresa = document.getElementById('empresa').value.trim();
             const correo = document.getElementById('correo').value.trim();
             const celular = document.getElementById('celular').value.trim();
-            
+
             if (!nombre || !cargo || !empresa || !correo || !celular) {
                 alert('Por favor, completa todos los campos antes de continuar.');
                 return;
             }
-
             if (!document.getElementById('consentimiento').checked) {
-                alert('Necesitamos tu autorización para enviarte el resultado y contactarte.');
+                alert('Necesitamos tu autorización para mostrarte tus resultados y sumarte al ecosistema Paradigma B.');
                 return;
             }
-            
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(correo)) {
                 alert('Por favor, ingresa un correo electrónico válido.');
                 return;
             }
-            
+
             userData = { nombre, cargo, empresa, correo, celular };
             document.getElementById('userDataSection').classList.add('hidden');
             document.getElementById('assessmentSection').classList.remove('hidden');
             renderizarPreguntas();
             window.scrollTo(0, 0);
         }
-        
+
         function renderizarPreguntas() {
+            document.getElementById('escalaLeyenda').innerHTML = ESCALA
+                .map(e => `<li><strong>${esc(e.label)}:</strong> ${esc(e.desc)}</li>`).join('');
+
             const container = document.getElementById('questionsContainer');
             container.innerHTML = '';
             let questionIndex = 0;
-            let totalQuestions = 0;
-            
-            Object.keys(dimensions).forEach(dimKey => {
-                totalQuestions += dimensions[dimKey].questions.length;
-            });
-            
-            document.getElementById('totalQuestions').textContent = totalQuestions;
-            
-            Object.keys(dimensions).forEach(dimKey => {
+            const total = ORDEN.reduce((n, k) => n + dimensions[k].items.length, 0);
+            document.getElementById('totalQuestions').textContent = total;
+
+            ORDEN.forEach(dimKey => {
                 const dimension = dimensions[dimKey];
                 const header = document.createElement('div');
                 header.className = 'dimension-header';
-                header.textContent = dimension.name;
+                header.innerHTML = esc(dimension.name) + (dimension.descripcion ? `<small>${esc(dimension.descripcion)}</small>` : '');
                 container.appendChild(header);
-                
-                dimension.questions.forEach((question, qIndex) => {
+
+                dimension.items.forEach((item, qIndex) => {
                     questionIndex++;
                     const block = document.createElement('div');
                     block.className = 'question-block';
-                    
                     const text = document.createElement('div');
                     text.className = 'question-text';
-                    text.innerHTML = `<strong>${questionIndex}.</strong> ${question}`;
+                    text.innerHTML = `<strong>${questionIndex}.</strong> ${esc(item.texto)}`;
                     block.appendChild(text);
-                    
+
                     const optionsDiv = document.createElement('div');
                     optionsDiv.className = 'options-container';
-                    
-                    const options = [
-                        { value: 0, label: 'No implementado' },
-                        { value: 1, label: 'Implementado de forma parcial' },
-                        { value: 2, label: 'Implementado de forma completa y sostenida' }
-                    ];
-                    
-                    options.forEach(option => {
+                    ESCALA.forEach(option => {
                         const label = document.createElement('label');
                         label.className = 'option-label';
                         const radio = document.createElement('input');
@@ -482,9 +702,7 @@
                         radio.value = option.value;
                         radio.onchange = function() {
                             actualizarProgreso();
-                            document.querySelectorAll(`input[name="${dimKey}_${qIndex}"]`).forEach(r => {
-                                r.parentElement.classList.remove('selected');
-                            });
+                            document.querySelectorAll(`input[name="${dimKey}_${qIndex}"]`).forEach(r => r.parentElement.classList.remove('selected'));
                             this.parentElement.classList.add('selected');
                         };
                         const span = document.createElement('span');
@@ -493,49 +711,39 @@
                         label.appendChild(span);
                         optionsDiv.appendChild(label);
                     });
-                    
                     block.appendChild(optionsDiv);
                     container.appendChild(block);
                 });
             });
         }
-        
+
         function actualizarProgreso() {
-            let answered = 0;
-            let total = 0;
-            Object.keys(dimensions).forEach(dimKey => {
-                dimensions[dimKey].questions.forEach((q, qIndex) => {
+            let answered = 0, total = 0;
+            ORDEN.forEach(dimKey => {
+                dimensions[dimKey].items.forEach((q, qIndex) => {
                     total++;
-                    const radio = document.querySelector(`input[name="${dimKey}_${qIndex}"]:checked`);
-                    if (radio) answered++;
+                    if (document.querySelector(`input[name="${dimKey}_${qIndex}"]:checked`)) answered++;
                 });
             });
-            const progress = (answered / total) * 100;
-            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressBar').style.width = (answered / total * 100) + '%';
             document.getElementById('currentQuestion').textContent = answered;
         }
-        
+
         function generarReporte() {
             responses = {};
             let allAnswered = true;
-            
-            Object.keys(dimensions).forEach(dimKey => {
+            ORDEN.forEach(dimKey => {
                 responses[dimKey] = [];
-                dimensions[dimKey].questions.forEach((q, qIndex) => {
+                dimensions[dimKey].items.forEach((q, qIndex) => {
                     const radio = document.querySelector(`input[name="${dimKey}_${qIndex}"]:checked`);
-                    if (radio) {
-                        responses[dimKey].push(parseInt(radio.value));
-                    } else {
-                        allAnswered = false;
-                    }
+                    if (radio) responses[dimKey].push(parseInt(radio.value));
+                    else allAnswered = false;
                 });
             });
-            
             if (!allAnswered) {
                 alert('Por favor, responde todas las preguntas antes de generar el reporte.');
                 return;
             }
-            
             const results = calcularResultados();
             guardarLead(results);
             mostrarResultados(results);
@@ -544,18 +752,10 @@
             window.scrollTo(0, 0);
         }
 
-        
-        function nivelGlobal(pct) {
-            if (pct <= 35) return 'CRISIS ORGANIZACIONAL';
-            if (pct <= 55) return 'OPORTUNIDAD DE TRANSFORMACIÓN';
-            if (pct <= 75) return 'CULTURA EN CONSTRUCCIÓN';
-            return 'CULTURA MADURA';
-        }
-
         /* Guarda el lead sin bloquear el reporte: si falla, la persona igual ve sus resultados. */
         let leadGuardado = false;
         async function guardarLead(results) {
-            if (leadGuardado) return;
+            if (MODO_BORRADOR || leadGuardado) return;
             leadGuardado = true;
             const payload = {
                 nombre: userData.nombre,
@@ -566,6 +766,7 @@
                 puntaje_total: results.totalScore,
                 porcentaje_global: Number(results.globalPercentage.toFixed(1)),
                 nivel_global: nivelGlobal(results.globalPercentage),
+                version_instrumento: VERSION_INSTRUMENTO,
                 respuestas: responses,
                 resultados: results.dimensions
             };
@@ -587,491 +788,328 @@
             }
         }
 
+        /* ============ CÁLCULO ============
+           Cada enunciado: 0 a 3 puntos.
+           Por dimensión: suma de sus 5 enunciados → máximo 15 → porcentaje = puntos / 15 × 100.
+           Global: suma de las 6 dimensiones → máximo 90 → porcentaje = puntos / 90 × 100. */
         function calcularResultados() {
-            const results = {
-                dimensions: {},
-                totalScore: 0,
-                totalMax: 58,  // 4+5+5+5+5+5 = 29 preguntas x 2 puntos max
-                globalPercentage: 0,
-                criticalDimensions: [],
-                riskDimensions: [],
-                developmentDimensions: [],
-                solidDimensions: []
-            };
-            
-            Object.keys(dimensions).forEach(dimKey => {
-                const dimension = dimensions[dimKey];
+            const results = { dimensions: {}, totalScore: 0, totalMax: 0, globalPercentage: 0 };
+            ORDEN.forEach(dimKey => {
+                const items = dimensions[dimKey].items;
                 const score = responses[dimKey].reduce((a, b) => a + b, 0);
-                const maxScore = dimension.questions.length * 2;  // Cada pregunta vale máximo 2 puntos
-                const percentage = (score / maxScore) * 100;
-                
-                let status = '';
-                if (percentage <= 40) {
-                    status = 'CRÍTICO';
-                    results.criticalDimensions.push(dimKey);
-                } else if (percentage <= 65) {
-                    status = 'EN RIESGO';
-                    results.riskDimensions.push(dimKey);
-                } else if (percentage <= 80) {
-                    status = 'EN DESARROLLO';
-                    results.developmentDimensions.push(dimKey);
-                } else {
-                    status = 'SÓLIDO';
-                    results.solidDimensions.push(dimKey);
-                }
-                
+                const maxScore = items.length * PUNTOS_MAX;
+                const percentage = score / maxScore * 100;
                 results.dimensions[dimKey] = {
-                    name: dimension.name,
-                    score: score,
-                    maxScore: maxScore,
-                    percentage: percentage,
-                    status: status
+                    name: dimensions[dimKey].name,
+                    score, maxScore, percentage,
+                    status: estadoDimension(percentage)
                 };
-                
                 results.totalScore += score;
+                results.totalMax += maxScore;
             });
-            
-            results.globalPercentage = (results.totalScore / results.totalMax) * 100;
+            results.globalPercentage = results.totalScore / results.totalMax * 100;
             return results;
         }
-        
+
+        /* ============ REPORTE ============ */
         function mostrarResultados(results) {
-            const container = document.getElementById('resultsContent');
+            notasUsadas = [];
             const globalLevel = nivelGlobal(results.globalPercentage);
-            
-            const dimensionsArray = Object.keys(results.dimensions).map(key => ({
-                key: key,
-                ...results.dimensions[key]
-            })).sort((a, b) => a.percentage - b.percentage);
-            
-            let html = `
+            /* Dimensiones de menor a mayor puntaje; en empate se respeta el orden del framework */
+            const dims = ORDEN.map(key => ({ key, ...results.dimensions[key] }))
+                .sort((a, b) => a.percentage - b.percentage);
+            const criticas = dims.filter(d => d.status === "CRÍTICO").map(d => d.key);
+            const enZonaRoja = dims.filter(d => d.percentage <= 65);
+
+            const html = `
                 <div class="global-score">
                     <h2>${results.globalPercentage.toFixed(1)}%</h2>
                     <p style="font-size: 24px; font-weight: 600;">${globalLevel}</p>
-                    <p style="font-size: 14px; margin-top: 15px; opacity: 0.85;">
-                        Puntuación total: ${results.totalScore} de ${results.totalMax} puntos
-                    </p>
+                    <p style="font-size: 14px; margin-top: 15px; opacity: 0.85;">Puntuación total: ${results.totalScore} de ${results.totalMax} puntos</p>
                 </div>
 
-                <div class="recommendation">
-                    <h3 style="color: #8F579F; font-size: 22px; margin-bottom: 15px;">📊 Resumen Ejecutivo</h3>
-                    <p><strong>Empresa:</strong> ${userData.empresa}</p>
-                    <p><strong>Evaluado por:</strong> ${userData.nombre}</p>
-                    <p><strong>Cargo:</strong> ${userData.cargo}</p>
-                    <p><strong>Fecha:</strong> ${new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                    <h4 style="color: #8F579F; margin-top: 20px; margin-bottom: 10px;">Diagnóstico General</h4>
-                    <p style="line-height: 1.8;">${getResumenEjecutivo(results)}</p>
-                    <h4 style="color: #d32f2f; margin-top: 20px; margin-bottom: 10px;">🚨 Top 3 Dimensiones Prioritarias</h4>
+                ${seccionResumen(results, dims, globalLevel)}
+                ${seccionRecomendaciones(dims)}
+                ${seccionPanorama(dims)}
+                ${seccionAnalisisDimension(dims)}
+                ${seccionInterconexion(dims, enZonaRoja)}
+                ${seccionPlanAccion(dims)}
+                ${seccionMetricas(dims)}
+                ${seccionAlertas(criticas)}
+                ${seccionNotas()}
+            `;
+            document.getElementById('resultsContent').innerHTML = html;
+        }
+
+        function seccionResumen(results, dims, globalLevel) {
+            const top3 = dims.slice(0, 3);
+            const masBaja = dims[0];
+            const impacto = masBaja.status === "SÓLIDO"
+                ? "Ninguna dimensión muestra hoy un impacto negativo relevante. El foco está en sostener lo logrado y en demostrar el retorno de la estrategia de bienestar."
+                : conNotas(dimensions[masBaja.key].impacto);
+            return `
+                <div class="card">
+                    <h3>Resumen Ejecutivo</h3>
+                    <p class="fila-dato"><strong>Empresa:</strong> ${esc(userData.empresa)}</p>
+                    <p class="fila-dato"><strong>Evaluado por:</strong> ${esc(userData.nombre)} · ${esc(userData.cargo)}</p>
+                    <p class="fila-dato"><strong>Fecha:</strong> ${new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    <h4>Puntuación global y nivel de madurez</h4>
+                    <p><strong>${results.globalPercentage.toFixed(1)}% — ${globalLevel}.</strong> ${esc(INTERPRETACION_GLOBAL[globalLevel])}</p>
+                    <h4>Dimensiones que requieren atención</h4>
                     <ol style="margin-left: 20px;">
-                        ${dimensionsArray.slice(0, 3).map(dim => `
-                            <li style="margin-bottom: 8px;">
-                                <strong>${dim.name}</strong>: ${dim.percentage.toFixed(1)}% - ${dim.status}
-                            </li>
-                        `).join('')}
+                        ${top3.map(d => `<li><strong>${esc(d.name)}</strong>: ${d.percentage.toFixed(1)}% — ${d.status}</li>`).join('')}
                     </ol>
-                </div>
+                    <h4>Impacto organizacional identificado</h4>
+                    <p>${impacto}</p>
+                </div>`;
+        }
 
-                <h3 class="section-title" style="margin-top: 40px;">🚦 Panorama de Bienestar Organizacional</h3>
-                <p style="color: #666; margin-bottom: 20px;">Dimensiones ordenadas desde las más críticas hasta las más sólidas:</p>
-                
+        function seccionRecomendaciones(dims) {
+            const dos = dims.slice(0, 2);
+            return `
+                <h3 class="section-title" style="margin-top: 40px;">Recomendaciones estratégicas</h3>
+                <p style="margin-bottom: 18px; color: #555;">Una por cada una de las dos dimensiones con menor puntaje.</p>
+                ${dos.map(d => {
+                    const r = dimensions[d.key].recomendacion;
+                    return `
+                        <div class="reco">
+                            <div class="reco-dim">${esc(d.name)} · ${d.percentage.toFixed(1)}%</div>
+                            <h3>${esc(r.titulo)}</h3>
+                            <p><strong>Qué hacer:</strong> ${conNotas(r.que)}</p>
+                            <p><strong>Por qué impacta al negocio:</strong> ${conNotas(r.retorno)}</p>
+                            <p style="margin-bottom: 0;"><strong>Cómo se mide:</strong> ${conNotas(r.medicion)}</p>
+                        </div>`;
+                }).join('')}`;
+        }
+
+        function seccionPanorama(dims) {
+            return `
+                <h3 class="section-title" style="margin-top: 40px;">Panorama de las 6 dimensiones</h3>
                 <div class="semaforo-container">
-                    ${dimensionsArray.map(dim => {
-                        let semaforoClass = '';
-                        if (dim.percentage <= 40) semaforoClass = 'semaforo-critico';
-                        else if (dim.percentage <= 65) semaforoClass = 'semaforo-riesgo';
-                        else if (dim.percentage <= 80) semaforoClass = 'semaforo-desarrollo';
-                        else semaforoClass = 'semaforo-solido';
-                        return `
-                            <div class="semaforo-item ${semaforoClass}">
-                                <div class="semaforo-label">${dim.name}</div>
-                                <div class="semaforo-score">${dim.percentage.toFixed(1)}%</div>
-                                <div style="font-weight: 600; font-size: 14px; min-width: 120px; text-align: right;">
-                                    ${dim.status}
-                                </div>
-                            </div>
-                        `;
-                    }).join('')}
-                </div>
-
-                <h3 class="section-title" style="margin-top: 40px;">📈 Análisis Detallado por Dimensión</h3>
-                ${dimensionsArray.map(dim => generarAnalisisDimension(dim, responses[dim.key])).join('')}
-
-                ${generarAnalisisDimensionCritica(dimensionsArray[0], responses[dimensionsArray[0].key])}
-
-                ${generarPlanAccion(results, dimensionsArray)}
-                ${generarMetricasImpacto(results)}
-                ${generarAlertas(results)}
-            `;
-            
-            container.innerHTML = html;
+                    ${dims.map(d => `
+                        <div class="semaforo-item semaforo-${claseEstado(d.status).replace('en-', '')}">
+                            <div class="semaforo-label">${esc(d.name)}</div>
+                            <div class="semaforo-score">${d.percentage.toFixed(1)}%</div>
+                            <div style="font-weight: 600; font-size: 14px; min-width: 120px; text-align: right;">${d.status}</div>
+                        </div>`).join('')}
+                </div>`;
         }
-        
-        function getResumenEjecutivo(results) {
-            const critical = results.criticalDimensions.length;
-            if (results.globalPercentage <= 35) {
-                return `Tu organización tiene ${critical} dimensión(es) en estado crítico, y esto no se resuelve con un programa aislado. El McKinsey Health Institute encuestó a más de 30.000 personas en 30 países y encontró que la cultura de equipo —no los beneficios, no las pausas activas— es lo que más pesa en la seguridad psicológica de un equipo. Solo 43% dice tener hoy una cultura de equipo positiva. Cuando el bienestar está en este nivel, la conversación ya no le corresponde solo a RRHH: le corresponde a la alta dirección.`;
-            } else if (results.globalPercentage <= 55) {
-                return `Estás en el punto donde la mayoría de las organizaciones se queda parada: ya viste el diagnóstico, falta decidir moverse. El McKinsey Health Institute, junto al Foro Económico Mundial, calcula que gestionar bien la salud y el bienestar de las personas podría liberar hasta US$11,7 billones en valor económico global (informe "Thriving Workplaces", enero 2025). La pregunta ya no es si vale la pena invertir en esto, sino qué tan rápido decides hacerlo.`;
-            } else if (results.globalPercentage <= 75) {
-                return `Los fundamentos ya están puestos, y eso no es poco. Lo que falta ahora es consistencia: que lo que hoy funciona en algunos equipos se vuelva la forma en que se trabaja en toda la empresa. El riesgo en este nivel no es el descuido, es la comodidad — es fácil leer un resultado como este y asumir que ya se hizo suficiente.`;
+
+        function seccionAnalisisDimension(dims) {
+            return `
+                <h3 class="section-title" style="margin-top: 40px;">Análisis por dimensión</h3>
+                ${dims.map(d => {
+                    const def = dimensions[d.key];
+                    const resp = responses[d.key];
+                    /* Elemento más débil: el enunciado con menor puntaje (en empate, el primero).
+                       Solo cuenta como débil si está por debajo de "completo y sostenido". */
+                    const minVal = Math.min(...resp);
+                    const iDebil = resp.indexOf(minVal);
+                    const debil = minVal < PUNTOS_MAX
+                        ? `${esc(def.items[iDebil].elemento)} <span class="etiqueta-nivel">(${etiquetaNivel(minVal)})</span>`
+                        : "Ningún elemento por debajo del nivel completo y sostenido.";
+                    /* Fortaleza: el primer enunciado implementado de forma completa y sostenida */
+                    const iFuerte = resp.indexOf(PUNTOS_MAX);
+                    const fuerte = iFuerte !== -1
+                        ? esc(def.items[iFuerte].elemento)
+                        : "Todavía ningún elemento está implementado de forma completa y sostenida.";
+                    return `
+                        <div class="card">
+                            <h3>${esc(d.name)}</h3>
+                            <span class="status-badge status-${claseEstado(d.status)}">${d.status}</span>
+                            <p class="fila-dato"><strong>Puntuación:</strong> ${d.score} de ${d.maxScore} puntos (${d.percentage.toFixed(1)}%). ${esc(INTERPRETACION_DIMENSION[d.status])}</p>
+                            <p class="fila-dato"><strong>Elemento más débil:</strong> ${debil}</p>
+                            <p class="fila-dato"><strong>Fortaleza:</strong> ${fuerte}</p>
+                            ${d.status === "SÓLIDO" ? "" : `<div class="riesgo-box"><strong>Si no se atiende:</strong> ${conNotas(def.riesgo)}</div>`}
+                        </div>`;
+                }).join('')}`;
+        }
+
+        function seccionInterconexion(dims, enZonaRoja) {
+            let cuerpo;
+            if (enZonaRoja.length >= 2) {
+                const pares = [];
+                for (let i = 0; i < enZonaRoja.length; i++) {
+                    for (let j = i + 1; j < enZonaRoja.length; j++) {
+                        const [a, b] = [enZonaRoja[i].key, enZonaRoja[j].key].sort((x, y) => ORDEN.indexOf(x) - ORDEN.indexOf(y));
+                        pares.push(`<div class="matriz-item"><strong>${esc(dimensions[a].name)} ↔ ${esc(dimensions[b].name)}:</strong> ${esc(INTERCONEXION[a + "|" + b])}</div>`);
+                    }
+                }
+                cuerpo = `<p style="margin-bottom: 14px;">Las dimensiones no funcionan por separado. Así se afectan entre sí las que hoy están en zona crítica o de riesgo:</p>${pares.join('')}`;
+            } else if (enZonaRoja.length === 1) {
+                cuerpo = `<p>Solo <strong>${esc(enZonaRoja[0].name)}</strong> está en zona crítica o de riesgo, así que hoy no hay un efecto en cascada entre dimensiones. Es la dimensión que hay que vigilar, porque es la que primero podría arrastrar a las demás.</p>`;
             } else {
-                return `Tu organización está en un lugar que pocas alcanzan. Willis Towers Watson encontró que las personas son el doble de propensas a quedarse y a comprometerse de verdad cuando su empleador prioriza su bienestar de forma sostenida, no solo en el discurso. El riesgo, aquí, es distinto: dejar de invertir porque "ya se logró".`;
+                cuerpo = `<p>Ninguna dimensión está en zona crítica o de riesgo, así que no hay un efecto en cascada entre dimensiones. La dimensión a vigilar es <strong>${esc(dims[0].name)}</strong>, por ser la de menor puntaje.</p>`;
             }
+            return `<h3 class="section-title" style="margin-top: 40px;">Matriz de interconexión</h3><div class="card">${cuerpo}</div>`;
         }
-        
-        function generarAnalisisDimension(dim, respuestas) {
-            const fortalezas = respuestas.filter(r => r === 2).length;
-            const debilidades = respuestas.filter(r => r === 0).length;
-            const statusClass = dim.status.toLowerCase().replace(/ /g, '-').replace(/ó/g, 'o');
+
+        function seccionPlanAccion(dims) {
+            /* Fase 1: dimensiones críticas. Si no hay críticas, la más baja si está en riesgo. */
+            let fase1 = dims.filter(d => d.status === "CRÍTICO");
+            if (fase1.length === 0 && dims[0].status === "EN RIESGO") fase1 = [dims[0]];
+            /* Fase 2: dimensiones críticas y en riesgo */
+            const fase2 = dims.filter(d => d.percentage <= 65);
+            /* Fase 3: dimensiones en desarrollo */
+            const fase3 = dims.filter(d => d.status === "EN DESARROLLO");
+
+            const bloque1 = fase1.length
+                ? fase1.map(d => `
+                    <div class="phase-item"><span class="phase-dim">${esc(d.name)}</span>
+                        <ul><li><strong>Acción inmediata:</strong> ${esc(dimensions[d.key].fase1.accion)}</li>
+                        <li><strong>Métrica de seguimiento:</strong> ${esc(dimensions[d.key].fase1.metrica)}</li></ul></div>`).join('')
+                : `<p>Ninguna dimensión requiere estabilización. El plan puede empezar directamente en la fase de fortalecimiento.</p>`;
+            const bloque2 = fase2.length
+                ? fase2.map(d => `
+                    <div class="phase-item"><span class="phase-dim">${esc(d.name)}</span>
+                        <ul><li><strong>Proceso que sostiene lo anterior:</strong> ${esc(dimensions[d.key].fase2.proceso)}</li>
+                        <li><strong>Práctica a institucionalizar:</strong> ${esc(dimensions[d.key].fase2.practica)}</li></ul></div>`).join('')
+                : `<p>No hay dimensiones en zona crítica o de riesgo que fortalecer. El esfuerzo se concentra en la optimización.</p>`;
+            const bloque3 = `
+                ${fase3.map(d => `
+                    <div class="phase-item"><span class="phase-dim">${esc(d.name)}</span>
+                        <ul><li><strong>Perfeccionamiento:</strong> ${esc(dimensions[d.key].fase3)}</li></ul></div>`).join('')}
+                <div class="phase-item"><span class="phase-dim">Innovación y mejora continua</span>
+                    <ul><li>Revisar cada año qué acciones del plan movieron los indicadores y cuáles no, y reasignar el presupuesto hacia las que sí.</li></ul></div>
+                <div class="phase-item"><span class="phase-dim">Benchmark organizacional</span>
+                    <ul><li>Comparar los indicadores clave con los de otras empresas del sector y repetir este diagnóstico cada 12 meses para medir el avance.</li></ul></div>`;
+
             return `
-                <div class="score-card">
-                    <h3 style="color: #8F579F; font-size: 20px;">${dim.name}</h3>
-                    <span class="status-badge status-${statusClass}">${dim.status}</span>
-                    <p style="margin-top: 10px; color: #666; font-size: 18px; font-weight: 600;">${dim.percentage.toFixed(1)}%</p>
-                    ${fortalezas > 0 ? `
-                        <div class="insight-box" style="margin-top: 15px;">
-                            <strong>✅ Fortalezas:</strong> ${fortalezas} de ${respuestas.length} elementos completamente implementados (${(fortalezas/respuestas.length*100).toFixed(0)}%)
-                        </div>
-                    ` : ''}
-                    ${debilidades > 0 ? `
-                        <div class="alert-box" style="margin-top: 15px;">
-                            <strong>⚠️ Oportunidades:</strong> ${debilidades} de ${respuestas.length} elementos no implementados (${(debilidades/respuestas.length*100).toFixed(0)}%)
-                        </div>
-                    ` : ''}
-                    ${getRecomendacionEstrategica(dim.key, dim.status)}
-                </div>
-            `;
+                <h3 class="section-title" style="margin-top: 40px;">Plan de acción priorizado</h3>
+                <div class="phase-box" style="border-color: #d93025;"><h4 style="color: #d93025;">FASE 1 (0-6 meses): Estabilización</h4>${bloque1}</div>
+                <div class="phase-box" style="border-color: #e37400;"><h4 style="color: #e37400;">FASE 2 (6-18 meses): Fortalecimiento</h4>${bloque2}</div>
+                <div class="phase-box"><h4 style="color: #8F579F;">FASE 3 (18-36 meses): Optimización</h4>${bloque3}</div>`;
         }
-        
-        function getRecomendacionEstrategica(dimension, status) {
-            const estrategias = {
-                liderazgo: {
-                    'CRÍTICO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> el McKinsey Health Institute encuestó a más de 30.000 personas en 30 países y encontró que la cultura de equipo es el factor que más pesa en la seguridad psicológica — y que apenas 43% dice tener hoy una cultura de equipo positiva. Los estilos de liderazgo consultivo y de apoyo la fortalecen; el autoritario la destruye.</div><p style="margin-top:15px;"><strong>Por dónde empezar (0-3 meses):</strong></p><ul style="margin-left:20px;margin-top:10px;"><li>Evaluar con honestidad cómo lideran hoy tus líderes, no solo qué resultados entregan</li><li>Sentar a la alta dirección frente a estos resultados y nombrar el costo de no actuar</li><li>Que cada líder se comprometa con comportamientos concretos, no con intenciones</li></ul></div>`,
-                    'EN RIESGO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> según Willis Towers Watson, las personas son el doble de propensas a quedarse y a comprometerse de verdad cuando su empleador prioriza su bienestar de forma consistente, no solo en el discurso.</div><ul style="margin-left:20px;margin-top:10px;"><li>Redefinir el propósito de la organización con las personas, no solo para ellas</li><li>Instalar espacios breves y regulares de reconocimiento entre líderes y equipos</li><li>Traducir el propósito en comportamientos de liderazgo observables, no en un afiche</li></ul></div>`
-                },
-                saludMental: {
-                    'CRÍTICO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="alert-box danger"><strong>El piso ya no es opcional:</strong> con el SISAT vigente en Ecuador, toda empresa —sin importar su tamaño— debe tener un programa de cuidado de la salud mental, y a partir de 300 colaboradores la norma exige un profesional de psicología. El SISAT pone el piso; el techo lo pones tú.</div><p style="margin-top:15px;"><strong>Por dónde empezar (0-1 mes):</strong></p><ul style="margin-left:20px;margin-top:10px;"><li>Verificar qué exige el SISAT para tu empresa según tu número de colaboradores y cerrar esa brecha primero</li><li>Garantizar una primera cita psicológica en un plazo corto y conocido por todos</li><li>Capacitar a tus líderes para detectar a tiempo señales de alerta</li></ul></div>`,
-                    'EN RIESGO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> según el Integrated Benefits Institute, de todos los beneficios que una empresa puede ofrecer, los de salud mental son los que más se asocian con una reducción real del ausentismo.</div><ul style="margin-left:20px;margin-top:10px;"><li>Convertir eventos aislados en un programa anual con temas mensuales concretos</li><li>Crear espacios de conversación seguros, facilitados por profesionales certificados</li><li>Medir el clima emocional con pulsos breves y frecuentes, no con una encuesta al año</li></ul></div>`
-                },
-                bienestarFinanciero: {
-                    'CRÍTICO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="alert-box danger"><strong>La cifra que no cuadra:</strong> Willis Towers Watson encontró que el bienestar financiero es la principal preocupación de 66% de las personas, pero apenas 23% de las empresas lo prioriza — y solo 19% dice ser efectiva ahí.</div><p style="margin-top:15px;"><strong>Por dónde empezar (0-2 meses):</strong></p><ul style="margin-left:20px;margin-top:10px;"><li>Preguntar con confidencialidad cómo está realmente la situación financiera de tu gente</li><li>Auditar tu equidad salarial y corregir con transparencia lo que no se sostiene</li><li>Priorizar beneficios que impulsen el ahorro y el aprendizaje, no el endeudamiento</li></ul></div>`,
-                    'EN RIESGO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> la misma investigación de Willis Towers Watson confirma que las personas priorizan su bienestar financiero casi tres veces más que sus propios empleadores.</div><ul style="margin-left:20px;margin-top:10px;"><li>Diseñar un programa anual que cubra presupuesto, deuda, ahorro e inversión</li><li>Ofrecer asesoría financiera personalizada, no solo información general</li><li>Publicar los rangos salariales por nivel y rol para sostener la confianza</li></ul></div>`
-                },
-                desarrolloProfesional: {
-                    'CRÍTICO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="alert-box danger"><strong>Lo que dice la evidencia:</strong> la falta de desarrollo y de avance profesional sigue siendo, según McKinsey & Company, la razón número uno que las personas dan cuando renuncian.</div><p style="margin-top:15px;"><strong>Por dónde empezar (0-3 meses):</strong></p><ul style="margin-left:20px;margin-top:10px;"><li>Instalar conversaciones trimestrales de desarrollo, no solo de resultados</li><li>Definir con criterios claros qué se necesita para avanzar en cada rol</li><li>Diseñar rutas de crecimiento que no dependan únicamente de subir a jefatura</li></ul></div>`,
-                    'EN RIESGO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> las organizaciones que mejor desarrollan a su gente promueven internamente a tasas notablemente más altas y retienen más al talento que ya formaron, según McKinsey & Company.</div><ul style="margin-left:20px;margin-top:10px;"><li>Institucionalizar el feedback, el feedforward y el reconocimiento entre pares</li><li>Diseñar un programa diferenciado para quienes muestran alto potencial</li><li>Abrir movilidad interna real antes de salir a buscar talento afuera</li></ul></div>`
-                },
-                energiaVital: {
-                    'CRÍTICO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="alert-box danger"><strong>Lo que dice la evidencia:</strong> según el CDC, nueve de cada diez dólares que Estados Unidos gasta en salud cada año corresponden a personas con enfermedades crónicas o condiciones de salud mental — muchas de ellas prevenibles.</div><p style="margin-top:15px;"><strong>Por dónde empezar (0-2 meses):</strong></p><ul style="margin-left:20px;margin-top:10px;"><li>Cruzar los resultados de exámenes ocupacionales con los factores de riesgo reales de tu gente</li><li>Priorizar a quienes muestran mayor riesgo, en lugar de programas genéricos para todos</li><li>Facilitar el acceso a actividad física dentro de la jornada, no solo fuera de ella</li></ul></div>`,
-                    'EN RIESGO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> la inactividad física, por sí sola, le cuesta a Estados Unidos más de US$190.000 millones al año en gasto de salud, según el CDC.</div><ul style="margin-left:20px;margin-top:10px;"><li>Combinar actividad física, nutrición y prevención en un solo programa, no en iniciativas sueltas</li><li>Lanzar retos trimestrales que generen constancia, no solo entusiasmo inicial</li><li>Hacer del chequeo preventivo anual parte de la rutina, no una excepción</li></ul></div>`
-                },
-                sostenibilidad: {
-                    'CRÍTICO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="alert-box danger"><strong>Lo que no tiene gobernanza, no se sostiene:</strong> Willis Towers Watson encontró que hoy solo 11% de las empresas trata el bienestar como un elemento fundacional de su estrategia de capital humano, aunque 37% planea hacerlo en los próximos tres años.</div><p style="margin-top:15px;"><strong>Por dónde empezar (0-2 meses):</strong></p><ul style="margin-left:20px;margin-top:10px;"><li>Llevar estos resultados a la alta dirección, no dejarlos en un reporte interno</li><li>Nombrar a alguien responsable del bienestar con acceso real a quien decide</li><li>Actualizar tus políticas de no discriminación y de espacios de trabajo seguros</li></ul></div>`,
-                    'EN RIESGO': `<div class="recommendation"><h4>🎯 Ruta Estratégica</h4><div class="strategy-highlight"><strong>Lo que muestra la evidencia:</strong> según Willis Towers Watson, solo 33% de las empresas ha logrado integrar el bienestar en su cultura organizacional de forma real, aunque 46% dice que lo hará en los próximos tres años.</div><ul style="margin-left:20px;margin-top:10px;"><li>Formalizar tu estrategia con visión, objetivos e indicadores a tres años</li><li>Difundir tu código de principios más allá de RRHH, hacia toda la organización</li><li>Fijar metas cuantificables y medirlas con la misma disciplina que el negocio</li></ul></div>`
-                }
-            };
-            return estrategias[dimension]?.[status] || '<div class="recommendation"><p>Mantener y optimizar prácticas actuales.</p></div>';
-        }
-        
-        function generarPlanAccion(results, dimensionsArray) {
-            const criticos = dimensionsArray.filter(d => d.percentage <= 40);
-            const riesgo = dimensionsArray.filter(d => d.percentage > 40 && d.percentage <= 65);
-            let html = '<h3 class="section-title" style="margin-top:40px;">📋 Plan de Acción en 3 Fases</h3>';
-            
-            if (criticos.length > 0) {
-                html += `<div class="phase-box" style="border-color:#f44336;"><h4 style="color:#f44336;">FASE 1 (0-6 MESES): ESTABILIZACIÓN</h4><p><strong>Objetivo:</strong> Reducir los riesgos más urgentes</p><p><strong>Dimensiones:</strong> ${criticos.map(d=>d.name).join(', ')}</p><ul style="margin-left:20px;margin-top:10px;"><li>Intervenir primero en ${criticos.length} dimensión(es) que están en estado crítico</li><li>Destinar recursos con carácter de urgencia a lo que no puede esperar</li><li>Revisar mensualmente si lo que se está haciendo realmente está moviendo la aguja</li></ul></div>`;
-            }
-            if (riesgo.length > 0) {
-                html += `<div class="phase-box" style="border-color:#ff9800;"><h4 style="color:#ff9800;">FASE 2 (6-18 MESES): FORTALECIMIENTO</h4><p><strong>Objetivo:</strong> Convertir las mejoras en procesos que se sostengan solos</p><p><strong>Dimensiones:</strong> ${riesgo.map(d=>d.name).join(', ')}</p><ul style="margin-left:20px;margin-top:10px;"><li>Instalar programas estructurados, no acciones sueltas</li><li>Consolidar lo que ya empezó a funcionar en la Fase 1</li><li>Revisar el avance cada trimestre</li></ul></div>`;
-            }
-            html += `<div class="phase-box"><h4>FASE 3 (18-36 MESES): OPTIMIZACIÓN</h4><p><strong>Objetivo:</strong> Que el bienestar deje de ser un proyecto y se vuelva la forma en que opera la empresa</p><ul style="margin-left:20px;margin-top:10px;"><li>Seguir mejorando las seis dimensiones de forma continua</li><li>Comparar tu progreso con el de otras empresas del sector</li></ul></div>`;
-            return html;
-        }
-        
-        function generarMetricasImpacto(results) {
+
+        function seccionMetricas(dims) {
             return `
-                <h3 class="section-title" style="margin-top:40px;">📊 Panorama de Mejora Proyectada</h3>
-                <div class="metric-grid">
-                    <div class="metric-card">
-                        <div class="metric-label">Puntuación Actual</div>
-                        <div class="metric-value">${results.globalPercentage.toFixed(1)}%</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Meta 18 Meses</div>
-                        <div class="metric-value" style="color:#47c0ef;">${Math.min(results.globalPercentage + 20, 100).toFixed(1)}%</div>
-                    </div>
-                </div>
-                <div class="insight-box">
-                    <strong>💡 Lo que muestra la evidencia:</strong>
-                    <ul style="margin-left:20px;margin-top:10px;">
-                        <li>Willis Towers Watson: las personas son el doble de propensas a quedarse y a comprometerse de verdad cuando su empleador prioriza su bienestar de forma sostenida, no solo en el discurso.</li>
-                        <li>Integrated Benefits Institute: de todos los beneficios que una empresa puede ofrecer, los de salud mental son los que más se asocian con una reducción real del ausentismo.</li>
-                        <li>McKinsey Health Institute, junto al Foro Económico Mundial: gestionar bien la salud y el bienestar de las personas podría liberar hasta US$11,7 billones en valor económico global (informe "Thriving Workplaces", enero 2025).</li>
-                    </ul>
-                </div>
-            `;
+                <h3 class="section-title" style="margin-top: 40px;">Métricas de impacto</h3>
+                <p style="margin-bottom: 6px; color: #555;">Las metas son sugerencias de referencia para los primeros 12 meses; se ajustan con la línea base que mida la empresa.</p>
+                <div class="tabla-wrap">
+                    <table class="metricas">
+                        <thead><tr><th>Dimensión</th><th>Indicador principal</th><th>Meta sugerida a 12 meses</th><th>Frecuencia</th><th>Si no se actúa</th></tr></thead>
+                        <tbody>
+                            ${dims.map(d => {
+                                const m = dimensions[d.key].metrica;
+                                return `<tr><td><strong>${esc(d.name)}</strong><br><span class="etiqueta-nivel">${d.status}</span></td>
+                                    <td>${esc(m.indicador)}</td>
+                                    <td>${esc(d.status === "SÓLIDO" ? m.metaSolida : m.meta)}</td>
+                                    <td>${esc(m.frecuencia)}</td>
+                                    <td>${esc(m.siNoActua)}</td></tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
         }
-        
-        function generarAlertas(results) {
-            const alertas = [];
-            if (results.criticalDimensions.includes('liderazgo') && results.criticalDimensions.includes('saludMental')) {
-                alertas.push('<div class="alert-box danger"><h4>⚠️ ALERTA CRÍTICA: Liderazgo + Salud Mental</h4><p>El McKinsey Health Institute ya lo mostró: el liderazgo es lo que más determina la seguridad psicológica de un equipo. Si al mismo tiempo tu salud mental está en crisis, no hay narrativa de bienestar que sostenga esto — actúa en las dos a la vez, no una primero y la otra después.</p></div>');
-            }
-            if (results.criticalDimensions.includes('bienestarFinanciero') && results.criticalDimensions.includes('desarrolloProfesional')) {
-                alertas.push('<div class="alert-box danger"><h4>⚠️ ALERTA CRÍTICA: Bienestar Financiero + Desarrollo</h4><p>Willis Towers Watson encontró que el bienestar financiero es la principal preocupación de las personas, y McKinsey & Company confirma que la falta de desarrollo es la razón número uno que dan cuando renuncian. Cuando fallan las dos al mismo tiempo, no le queda a tu gente ninguna razón racional para quedarse.</p></div>');
-            }
-            if (results.criticalDimensions.includes('sostenibilidad')) {
-                alertas.push('<div class="alert-box danger"><h4>⚠️ ALERTA ESTRUCTURAL: Sostenibilidad Comprometida</h4><p>Sin gobernanza ni presupuesto asignado, cualquier mejora en las otras dimensiones es temporal — se diluye con el próximo cambio de prioridades.</p></div>');
-            }
-            if (alertas.length === 0) return '';
-            return '<h3 class="section-title" style="margin-top:40px;">🚨 Alertas Críticas</h3>' + alertas.join('');
-        }
-        
-        function generarAnalisisDimensionCritica(dimension, respuestas) {
-            const detalleCritico = {
-                liderazgo: {
-                    titulo: 'Liderazgo y Propósito: el multiplicador de todo lo demás',
-                    impacto: 'Ningún programa de bienestar sobrevive a un liderazgo que no lo sostiene. Esta dimensión no compite con las otras cinco: las atraviesa a todas — en cómo se comunica, cómo se decide y cómo se trata a la gente cuando nadie está mirando.',
-                    costoInaccion: 'La encuesta global del McKinsey Health Institute (más de 30.000 personas, 30 países, 2023) muestra que la cultura de equipo es el factor que más determina la seguridad psicológica, y que el estilo de liderazgo autoritario la destruye mientras el consultivo y el de apoyo la construyen. Ese hallazgo, solo, explica buena parte de por qué unos equipos rinden y otros se apagan.',
-                    rutaDetallada: `
-                        <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                            <h4 style="color: #8F579F; margin-bottom: 15px;">📍 RUTA DE TRANSFORMACIÓN DETALLADA</h4>
 
-                            <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #f44336;">
-                                <strong style="color: #d32f2f;">SEMANAS 1-4: DIAGNÓSTICO Y COMPROMISO</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Evaluar con honestidad cómo lideran hoy tus líderes —no solo qué resultados entregan— y compartir esos hallazgos con la alta dirección sin suavizarlos</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ff9800;">
-                                <strong style="color: #f57c00;">SEMANAS 5-12: DESARROLLO</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Formar a tus líderes en seguridad psicológica y comunicación con base en evidencia, priorizando a quienes tienen más impacto en el clima de sus equipos</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2196f3;">
-                                <strong style="color: #1976d2;">MESES 4-6: INSTITUCIONALIZACIÓN</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Incluir comportamientos de liderazgo consciente en la evaluación de desempeño, para que dejen de ser aspiración y se vuelvan criterio</li>
-                                </ul>
-                            </div>
-
-                            <p style="margin-top: 20px; padding: 15px; background: #f3e6f7; border-radius: 8px;">
-                                <strong style="color: #8F579F;">🎯 Meta de 6 meses:</strong> Un incremento medible en la confianza hacia el liderazgo, y una reducción visible en la rotación voluntaria de los equipos que pasaron por el programa.
-                            </p>
-                        </div>
-                    `
-                },
-                saludMental: {
-                    titulo: 'Salud Mental: ya no es un plus, es la norma',
-                    impacto: 'La salud mental de tu gente deja de ser solo un tema de bienestar y pasa a ser, con el SISAT vigente, un tema de cumplimiento. Eso cambia la conversación: ya no se trata de si conviene invertir, sino de qué tan preparada está tu empresa frente a lo que la norma ya exige.',
-                    costoInaccion: 'El SISAT bajó el umbral de aplicación de 100 a 1 trabajador y volvió obligatorio el programa de cuidado de la salud mental para todas las empresas, sin excepción de tamaño. A partir de 300 colaboradores, además, exige un profesional de psicología. El sistema dejó de ser un servicio médico aislado y pasó a ser un sistema auditable a través de la plataforma del Ministerio. El SISAT pone el piso; el techo lo pones tú.',
-                    rutaDetallada: `
-                        <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                            <h4 style="color: #8F579F; margin-bottom: 15px;">📍 RUTA DE TRANSFORMACIÓN DETALLADA</h4>
-
-                            <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #f44336;">
-                                <strong style="color: #d32f2f;">SEMANAS 1-2: RESPUESTA INMEDIATA</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Verificar qué exige exactamente el SISAT para tu empresa según tu número de colaboradores, y cerrar primero esa brecha legal</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ff9800;">
-                                <strong style="color: #f57c00;">SEMANAS 3-8: EDUCACIÓN</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Capacitar a tus líderes para detectar a tiempo señales de alerta, con un protocolo claro de a quién y cómo derivar cada caso</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2196f3;">
-                                <strong style="color: #1976d2;">MESES 3-6: CULTURA</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Crear espacios de conversación seguros sobre salud mental, sostenidos en el tiempo y no solo en fechas conmemorativas</li>
-                                </ul>
-                            </div>
-
-                            <p style="margin-top: 20px; padding: 15px; background: #f3e6f7; border-radius: 8px;">
-                                <strong style="color: #8F579F;">🎯 Meta de 6 meses:</strong> Un programa de salud mental que cumple con el SISAT y que además se nota: más personas usando los recursos disponibles y menos estigma para pedir ayuda.
-                            </p>
-                        </div>
-                    `
-                },
-                bienestarFinanciero: {
-                    titulo: 'Bienestar Financiero: el tema del que casi nadie habla',
-                    impacto: 'El estrés financiero no se queda en la vida personal de tu gente: entra a la oficina con ellos. Willis Towers Watson encontró que es la principal preocupación de bienestar para 66% de las personas — y, al mismo tiempo, lo último que priorizan la mayoría de las empresas.',
-                    costoInaccion: 'Esa misma investigación muestra que las personas priorizan su bienestar financiero casi tres veces más que sus propios empleadores, y que menos de 2 de cada 10 empresas se consideran efectivas ayudando en esto. La brecha entre lo que tu gente necesita y lo que le ofreces es, hoy, más ancha de lo que parece.',
-                    rutaDetallada: `
-                        <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                            <h4 style="color: #8F579F; margin-bottom: 15px;">📍 RUTA DE TRANSFORMACIÓN DETALLADA</h4>
-
-                            <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #f44336;">
-                                <strong style="color: #d32f2f;">SEMANAS 1-4: DIAGNÓSTICO</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Levantar, con confidencialidad, cómo está realmente la situación financiera de tu gente: endeudamiento, capacidad de ahorro, nivel de estrés</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ff9800;">
-                                <strong style="color: #f57c00;">SEMANAS 5-12: CORRECCIÓN</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Auditar tu equidad salarial y corregir con transparencia lo que no se sostiene frente al mercado</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2196f3;">
-                                <strong style="color: #1976d2;">MESES 4-6: FUTURO</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Ofrecer educación y asesoría financiera personalizada, priorizando a quienes muestran mayor riesgo</li>
-                                </ul>
-                            </div>
-
-                            <p style="margin-top: 20px; padding: 15px; background: #f3e6f7; border-radius: 8px;">
-                                <strong style="color: #8F579F;">🎯 Meta de 6 meses:</strong> Menos personas reportando estrés financiero alto, y una relación más transparente entre la empresa y su gente sobre el tema del dinero.
-                            </p>
-                        </div>
-                    `
-                },
-                desarrolloProfesional: {
-                    titulo: 'Desarrollo Profesional: el contrato que hoy espera tu gente',
-                    impacto: 'Nadie se queda donde siente que dejó de crecer. La falta de desarrollo y de avance profesional sigue siendo, según McKinsey & Company, la razón número uno que las personas dan cuando renuncian — por encima del salario.',
-                    costoInaccion: 'Las organizaciones que mejor desarrollan a su gente no solo retienen más: promueven internamente a tasas notablemente más altas, según la misma investigación de McKinsey & Company. Sin rutas claras de crecimiento, tu empresa se convierte en un lugar de paso, no de carrera.',
-                    rutaDetallada: `
-                        <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                            <h4 style="color: #8F579F; margin-bottom: 15px;">📍 RUTA DE TRANSFORMACIÓN DETALLADA</h4>
-
-                            <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #f44336;">
-                                <strong style="color: #d32f2f;">SEMANAS 1-6: FUNDAMENTOS</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Definir con criterios objetivos qué se necesita para avanzar en cada rol, y comunicarlo con la misma claridad para todos</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ff9800;">
-                                <strong style="color: #f57c00;">SEMANAS 7-16: DISEÑO</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Construir rutas de crecimiento que no dependan únicamente de subir a un puesto de jefatura</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2196f3;">
-                                <strong style="color: #1976d2;">MESES 5-6: ACELERACIÓN</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Abrir la movilidad interna como primera opción real, antes de salir a buscar talento afuera</li>
-                                </ul>
-                            </div>
-
-                            <p style="margin-top: 20px; padding: 15px; background: #f3e6f7; border-radius: 8px;">
-                                <strong style="color: #8F579F;">🎯 Meta de 6 meses:</strong> Más vacantes cubiertas con talento interno, y una percepción más alta de que en tu empresa sí se puede crecer.
-                            </p>
-                        </div>
-                    `
-                },
-                energiaVital: {
-                    titulo: 'Energía Vital: el combustible que nadie factura hasta que falta',
-                    impacto: 'La energía física y mental de tu gente es un recurso que se agota si nadie lo cuida. Cuando eso pasa, no se ve de inmediato: se ve meses después, en ausentismo, en errores y en gente que ya no da más.',
-                    costoInaccion: 'Según el CDC, nueve de cada diez dólares que Estados Unidos gasta en salud cada año corresponden a personas con enfermedades crónicas o condiciones de salud mental, buena parte de ellas prevenibles. La inactividad física, por sí sola, cuesta más de US$190.000 millones anuales en gasto de salud.',
-                    rutaDetallada: `
-                        <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                            <h4 style="color: #8F579F; margin-bottom: 15px;">📍 RUTA DE TRANSFORMACIÓN DETALLADA</h4>
-
-                            <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #f44336;">
-                                <strong style="color: #d32f2f;">SEMANAS 1-4: VIGILANCIA</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Cruzar los resultados de tus exámenes ocupacionales con los factores de riesgo reales de tu gente, no tratarlos como trámites separados</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ff9800;">
-                                <strong style="color: #f57c00;">SEMANAS 5-12: ACTIVACIÓN</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Facilitar el acceso a actividad física dentro de la jornada laboral, no solo promoverla fuera de ella</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2196f3;">
-                                <strong style="color: #1976d2;">MESES 4-6: PREVENCIÓN</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Instalar chequeos preventivos anuales como parte de la rutina, no como una excepción</li>
-                                </ul>
-                            </div>
-
-                            <p style="margin-top: 20px; padding: 15px; background: #f3e6f7; border-radius: 8px;">
-                                <strong style="color: #8F579F;">🎯 Meta de 6 meses:</strong> Menos personas con factores de riesgo acumulados, y más participación sostenida en los programas de salud que ya ofreces.
-                            </p>
-                        </div>
-                    `
-                },
-                sostenibilidad: {
-                    titulo: 'Sostenibilidad: lo que sostiene a todo lo demás',
-                    impacto: 'Sin gobernanza, presupuesto y un responsable claro, cualquier avance en las otras cinco dimensiones es temporal. Esta es la dimensión que decide si lo que construiste dura, o se diluye con el próximo cambio de prioridades.',
-                    costoInaccion: 'Willis Towers Watson encontró que hoy solo 11% de las empresas trata el bienestar como un elemento fundacional de su estrategia de capital humano, aunque 37% planea hacerlo en los próximos tres años. Quien se mueve primero, en esto, se queda con la ventaja.',
-                    rutaDetallada: `
-                        <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0;">
-                            <h4 style="color: #8F579F; margin-bottom: 15px;">📍 RUTA DE TRANSFORMACIÓN DETALLADA</h4>
-
-                            <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #f44336;">
-                                <strong style="color: #d32f2f;">SEMANAS 1-4: GOBERNANZA</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Llevar estos resultados a la alta dirección y nombrar a alguien responsable del bienestar con acceso real a quien decide</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ff9800;">
-                                <strong style="color: #f57c00;">SEMANAS 5-12: ESTRATEGIA</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Formalizar una estrategia de bienestar a tres años, con objetivos e indicadores claros, alineada al negocio</li>
-                                </ul>
-                            </div>
-
-                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2196f3;">
-                                <strong style="color: #1976d2;">MESES 4-6: CULTURA</strong>
-                                <ul style="margin-left: 20px; margin-top: 10px;">
-                                    <li>Comunicar avances de forma constante, para que el bienestar deje de sentirse como una campaña y se sienta como una prioridad real</li>
-                                </ul>
-                            </div>
-
-                            <p style="margin-top: 20px; padding: 15px; background: #f3e6f7; border-radius: 8px;">
-                                <strong style="color: #8F579F;">🎯 Meta de 6 meses:</strong> Una estrategia de bienestar aprobada, con presupuesto y responsable, y una percepción creciente de que el bienestar es prioridad real y no un discurso.
-                            </p>
-                        </div>
-                    `
-                }
-            };
-            
-            const info = detalleCritico[dimension.key];
-            if (!info) return '';
-            
+        function seccionAlertas(criticas) {
+            const activas = ALERTAS.filter(a => a.condicion(criticas));
+            if (activas.length === 0) return '';
             return `
-                <div style="background: linear-gradient(135deg, #8F579F 0%, #47c0ef 100%); padding: 30px; border-radius: 15px; margin: 30px 0; color: white;">
-                    <h3 style="font-size: 24px; margin-bottom: 10px;">🎯 ANÁLISIS PROFUNDO: DIMENSIÓN MÁS CRÍTICA</h3>
-                    <p style="font-size: 18px; opacity: 0.95;">${dimension.name} - ${dimension.percentage.toFixed(1)}%</p>
-                </div>
-                
-                <div style="background: white; border: 3px solid #8F579F; border-radius: 15px; padding: 30px; margin: 20px 0;">
-                    <h3 style="color: #8F579F; font-size: 22px; margin-bottom: 20px;">${info.titulo}</h3>
-                    
-                    <div style="background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 15px 0; border-left: 4px solid #0288d1;">
-                        <strong style="color: #0288d1; font-size: 16px;">💡 Por qué es crítico:</strong>
-                        <p style="margin-top: 10px; line-height: 1.8;">${info.impacto}</p>
+                <h3 class="section-title" style="margin-top: 40px;">Alertas y banderas rojas</h3>
+                ${activas.map(a => `<div class="alert-box"><h4>⚠️ ${esc(a.titulo)}</h4><p>${esc(a.texto)}</p></div>`).join('')}`;
+        }
+
+        function seccionNotas() {
+            if (notasUsadas.length === 0) return '';
+            return `<div class="notas"><p><strong>Notas</strong></p>${notasUsadas.map((k, i) => `<p>${i + 1}. ${esc(FUENTES[k])}</p>`).join('')}</div>`;
+        }
+
+        /* ============ MODO BORRADOR: escenarios de demostración ============
+           Abrir el archivo con ?demo=crisis, ?demo=construccion o ?demo=madura
+           para ver el reporte completo sin llenar las 30 preguntas. */
+        const ESCENARIOS = {
+            crisis: {
+                empresa: "Empresa de prueba A",
+                respuestas: { liderazgo: [1,0,1,1,0], saludMental: [0,1,0,0,1], bienestarFinanciero: [1,1,0,2,0], desarrolloProfesional: [2,1,1,0,1], energiaVital: [1,0,1,0,1], sostenibilidad: [0,2,1,1,0] }
+            },
+            construccion: {
+                empresa: "Empresa de prueba B",
+                respuestas: { liderazgo: [2,3,2,2,2], saludMental: [1,2,1,0,1], bienestarFinanciero: [2,1,2,3,1], desarrolloProfesional: [3,2,2,1,2], energiaVital: [2,1,1,1,2], sostenibilidad: [2,3,2,2,1] }
+            },
+            madura: {
+                empresa: "Empresa de prueba C",
+                respuestas: { liderazgo: [3,3,3,2,3], saludMental: [3,3,3,2,3], bienestarFinanciero: [2,2,3,3,2], desarrolloProfesional: [3,3,3,3,2], energiaVital: [2,2,2,1,2], sostenibilidad: [3,3,3,2,3] }
+            }
+        };
+
+        /* ?contenido=1 muestra todos los textos del framework en una sola página, para revisión */
+        function mostrarContenidoCompleto() {
+            notasUsadas = [];
+            const fila = (t, v) => `<p class="fila-dato"><strong>${t}:</strong> ${v}</p>`;
+            let html = `
+                <div class="card"><h3>Escala de respuesta</h3>
+                    ${ESCALA.map(e => fila(`${e.value} — ${esc(e.label)}`, esc(e.desc))).join('')}
+                    <h4>Cálculo</h4>
+                    <p>Cada enunciado vale de 0 a 3 puntos. Cada dimensión tiene 5 enunciados: máximo 15 puntos; porcentaje = puntos ÷ 15 × 100. Total: 6 dimensiones, máximo 90 puntos; porcentaje global = puntos ÷ 90 × 100.</p>
+                    <h4>Interpretación por dimensión</h4>
+                    ${fila("CRÍTICO (0-40%)", esc(INTERPRETACION_DIMENSION["CRÍTICO"]))}
+                    ${fila("EN RIESGO (41-65%)", esc(INTERPRETACION_DIMENSION["EN RIESGO"]))}
+                    ${fila("EN DESARROLLO (66-80%)", esc(INTERPRETACION_DIMENSION["EN DESARROLLO"]))}
+                    ${fila("SÓLIDO (81-100%)", esc(INTERPRETACION_DIMENSION["SÓLIDO"]))}
+                    <h4>Interpretación global</h4>
+                    ${fila("CRISIS ORGANIZACIONAL (0-35%)", esc(INTERPRETACION_GLOBAL["CRISIS ORGANIZACIONAL"]))}
+                    ${fila("OPORTUNIDAD DE TRANSFORMACIÓN (36-55%)", esc(INTERPRETACION_GLOBAL["OPORTUNIDAD DE TRANSFORMACIÓN"]))}
+                    ${fila("CULTURA EN CONSTRUCCIÓN (56-75%)", esc(INTERPRETACION_GLOBAL["CULTURA EN CONSTRUCCIÓN"]))}
+                    ${fila("CULTURA MADURA (76-100%)", esc(INTERPRETACION_GLOBAL["CULTURA MADURA"]))}
+                </div>`;
+            let n = 0;
+            ORDEN.forEach(k => {
+                const d = dimensions[k], r = d.recomendacion, m = d.metrica;
+                html += `
+                    <h3 class="section-title" style="margin-top: 40px;">${esc(d.name)}</h3>
+                    <div class="card"><h4>Enunciados (elemento evaluado)</h4>
+                        <ol start="${n + 1}" style="margin-left: 22px;">${d.items.map(i => `<li style="margin-bottom:6px;">${esc(i.texto)} <span class="etiqueta-nivel">→ ${esc(i.elemento)}</span></li>`).join('')}</ol>
                     </div>
-                    
-                    <div style="background: #ffebee; padding: 20px; border-radius: 10px; margin: 15px 0; border-left: 4px solid #f44336;">
-                        <strong style="color: #d32f2f; font-size: 16px;">⚠️ Costo de no actuar:</strong>
-                        <p style="margin-top: 10px; line-height: 1.8;">${info.costoInaccion}</p>
+                    <div class="card">
+                        <h4>Resumen ejecutivo · Impacto organizacional (si es la dimensión más baja)</h4><p>${conNotas(d.impacto)}</p>
+                        <h4>Análisis por dimensión · Riesgo si no se atiende</h4><p>${conNotas(d.riesgo)}</p>
                     </div>
-                    
-                    ${info.rutaDetallada}
-                    
-                    <div style="background: #f3e6f7; padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center;">
-                        <p style="font-size: 18px; color: #8F579F; font-weight: 600;">
-                            Esta dimensión debe ser tu PRIORIDAD #1 en los próximos 6 meses
-                        </p>
+                    <div class="reco"><div class="reco-dim">Recomendación estratégica (si está entre las 2 más bajas)</div>
+                        <h3>${esc(r.titulo)}</h3>
+                        <p><strong>Qué hacer:</strong> ${conNotas(r.que)}</p>
+                        <p><strong>Por qué impacta al negocio:</strong> ${conNotas(r.retorno)}</p>
+                        <p style="margin-bottom:0;"><strong>Cómo se mide:</strong> ${conNotas(r.medicion)}</p>
                     </div>
-                </div>
-            `;
+                    <div class="card"><h4>Plan de acción</h4>
+                        ${fila("Fase 1 · Acción inmediata (si está crítica)", esc(d.fase1.accion))}
+                        ${fila("Fase 1 · Métrica de seguimiento", esc(d.fase1.metrica))}
+                        ${fila("Fase 2 · Proceso (si está crítica o en riesgo)", esc(d.fase2.proceso))}
+                        ${fila("Fase 2 · Práctica a institucionalizar", esc(d.fase2.practica))}
+                        ${fila("Fase 3 · Perfeccionamiento (si está en desarrollo)", esc(d.fase3))}
+                        <h4>Métricas de impacto</h4>
+                        ${fila("Indicador", esc(m.indicador))}
+                        ${fila("Meta sugerida (crítica, en riesgo o en desarrollo)", esc(m.meta))}
+                        ${fila("Meta sugerida (sólida)", esc(m.metaSolida))}
+                        ${fila("Frecuencia", esc(m.frecuencia))}
+                        ${fila("Si no se actúa", esc(m.siNoActua))}
+                    </div>`;
+                n += d.items.length;
+            });
+            html += `<h3 class="section-title" style="margin-top: 40px;">Matriz de interconexión (se muestran los pares en zona crítica o de riesgo)</h3><div class="card">
+                ${Object.entries(INTERCONEXION).map(([par, t]) => { const [a, b] = par.split("|"); return `<div class="matriz-item"><strong>${esc(dimensions[a].name)} ↔ ${esc(dimensions[b].name)}:</strong> ${esc(t)}</div>`; }).join('')}</div>
+                <h3 class="section-title" style="margin-top: 40px;">Alertas (dimensiones en estado crítico)</h3>
+                ${ALERTAS.map(a => `<div class="alert-box"><h4>⚠️ ${esc(a.titulo)}</h4><p>${esc(a.texto)}</p></div>`).join('')}
+                ${seccionNotas()}`;
+            document.querySelector('#resultsSection .section-title').textContent = "Contenido completo para revisión";
+            document.getElementById('resultsContent').innerHTML = html;
+        }
+
+        if (MODO_BORRADOR) {
+            document.getElementById('borradorBanner').classList.remove('hidden');
+            if (new URLSearchParams(location.search).get('contenido')) {
+                mostrarContenidoCompleto();
+                document.getElementById('userDataSection').classList.add('hidden');
+                document.getElementById('resultsSection').classList.remove('hidden');
+            }
+            const demo = new URLSearchParams(location.search).get('demo');
+            if (demo && ESCENARIOS[demo]) {
+                userData = { nombre: "Persona de prueba", cargo: "Gerente de Talento", empresa: ESCENARIOS[demo].empresa, correo: "prueba@example.com", celular: "000" };
+                responses = ESCENARIOS[demo].respuestas;
+                mostrarResultados(calcularResultados());
+                document.getElementById('userDataSection').classList.add('hidden');
+                document.getElementById('resultsSection').classList.remove('hidden');
+            }
         }
     </script>
 </body>
