@@ -27,7 +27,16 @@
             padding: 40px 30px;
             text-align: center;
         }
-        .brand { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .logo-box {
+            display: inline-block;
+            background: white;
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            margin-bottom: 14px;
+        }
+        .logo-box img { display: block; width: 110px; height: 110px; }
+        .tagline { font-size: 17px; font-style: italic; opacity: 0.95; margin-bottom: 18px; }
         .subtitle { font-size: 18px; opacity: 0.95; font-weight: 300; }
         h1 { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
         .content { padding: 40px 30px; }
@@ -274,8 +283,8 @@
     <div class="container">
         <div id="borradorBanner" class="borrador-banner hidden">BORRADOR PARA REVISIÓN — este formulario no guarda respuestas ni envía avisos</div>
         <div class="header">
-            <div class="brand">Paradigma B</div>
-            <div class="subtitle">Una nueva visión del Bienestar Organizacional</div>
+            <div class="logo-box"><img src="logo-paradigma-b.png" alt="Paradigma B"></div>
+            <div class="tagline">El nuevo paradigma del bienestar en las organizaciones</div>
             <h1>Wellbeing Culture Compass</h1>
             <p class="subtitle">Evalúa la cultura de bienestar en tu organización.</p>
         </div>
@@ -283,7 +292,7 @@
         <div id="userDataSection" class="content">
             <h2 class="section-title">Información del Evaluador</h2>
             <div class="intro-text">
-                <p>Bienvenido/a al Wellbeing Culture Compass de Paradigma B. Esta evaluación te permitirá diagnosticar qué tanto se ha integrado el bienestar en la cultura de tu empresa utilizando nuestro Framework PB-6.</p>
+                <p>Bienvenido/a al Wellbeing Culture Compass de Paradigma B. Esta evaluación te permitirá diagnosticar qué tanto se ha integrado el bienestar en la cultura de tu empresa. Los resultados que obtengas te servirán para encontrar las dimensiones que deben atenderse con sentido de urgencia en tu plan de trabajo y las fortalezas que conviene mantener y optimizar.</p>
                 <p style="margin-top: 10px;">Por favor, completa tus datos para comenzar:</p>
             </div>
 
@@ -928,14 +937,19 @@
         function seccionInterconexion(dims, enZonaRoja) {
             let cuerpo;
             if (enZonaRoja.length >= 2) {
+                /* Solo las 3 dimensiones más críticas: como máximo 3 pares */
+                const top = enZonaRoja.slice(0, 3);
                 const pares = [];
-                for (let i = 0; i < enZonaRoja.length; i++) {
-                    for (let j = i + 1; j < enZonaRoja.length; j++) {
-                        const [a, b] = [enZonaRoja[i].key, enZonaRoja[j].key].sort((x, y) => ORDEN.indexOf(x) - ORDEN.indexOf(y));
+                for (let i = 0; i < top.length; i++) {
+                    for (let j = i + 1; j < top.length; j++) {
+                        const [a, b] = [top[i].key, top[j].key].sort((x, y) => ORDEN.indexOf(x) - ORDEN.indexOf(y));
                         pares.push(`<div class="matriz-item"><strong>${esc(dimensions[a].name)} ↔ ${esc(dimensions[b].name)}:</strong> ${esc(INTERCONEXION[a + "|" + b])}</div>`);
                     }
                 }
-                cuerpo = `<p style="margin-bottom: 14px;">Las dimensiones no funcionan por separado. Así se afectan entre sí las que hoy están en zona crítica o de riesgo:</p>${pares.join('')}`;
+                const intro = enZonaRoja.length > 3
+                    ? "Las dimensiones no funcionan por separado. Así se afectan entre sí las tres más críticas:"
+                    : "Las dimensiones no funcionan por separado. Así se afectan entre sí las que hoy están en zona crítica o de riesgo:";
+                cuerpo = `<p style="margin-bottom: 14px;">${intro}</p>${pares.join('')}`;
             } else if (enZonaRoja.length === 1) {
                 cuerpo = `<p>Solo <strong>${esc(enZonaRoja[0].name)}</strong> está en zona crítica o de riesgo, así que hoy no hay un efecto en cascada entre dimensiones. Es la dimensión que hay que vigilar, porque es la que primero podría arrastrar a las demás.</p>`;
             } else {
