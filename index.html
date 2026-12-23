@@ -384,6 +384,35 @@
         let userData = {};
         let responses = {};
 
+        /* ============ MEDICIÓN DE VISITAS (sin datos personales) ============
+           Registra en Supabase (tabla visitas) el recorrido de cada visita: visita → inicio → progreso → final.
+           Solo cuenta en el sitio publicado; no registra borradores ni pruebas locales.
+           Para saber de dónde llegan, comparte el enlace con ?origen=linkedin, ?origen=whatsapp, etc. */
+        const RECURSO_VISITAS = "compass";
+        function registrarVisita(evento, detalle) {
+            if (location.hostname !== "figueroamc.github.io") return;
+            try {
+                let sesion = sessionStorage.getItem("pb_sesion");
+                if (!sesion) { sesion = crypto.randomUUID(); sessionStorage.setItem("pb_sesion", sesion); }
+                const p = new URLSearchParams(location.search);
+                let origen = p.get("origen") || p.get("utm_source");
+                if (!origen && document.referrer) {
+                    try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) origen = h; } catch (_) {}
+                }
+                fetch(`${SUPABASE_URL}/rest/v1/visitas`, {
+                    method: "POST",
+                    keepalive: true,
+                    headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+                    body: JSON.stringify({
+                        recurso: RECURSO_VISITAS, evento, sesion,
+                        origen: (origen || "directo").slice(0, 100),
+                        dispositivo: matchMedia("(max-width: 768px)").matches ? "movil" : "escritorio",
+                        detalle: detalle || null
+                    })
+                }).catch(() => {});
+            } catch (_) {}
+        }
+
         /* ============ ESCALA ============ */
         const ESCALA = [
             { value: 0, label: "No implementado", desc: "No existe ninguna práctica, programa o política." },
@@ -679,6 +708,7 @@
             }
 
             userData = { nombre, cargo, empresa, correo, celular };
+            registrarVisita("inicio");
             document.getElementById('userDataSection').classList.add('hidden');
             document.getElementById('assessmentSection').classList.remove('hidden');
             renderizarPreguntas();
@@ -766,6 +796,7 @@
             }
             const results = calcularResultados();
             guardarLead(results);
+            registrarVisita("reporte", { porcentaje: Number(results.globalPercentage.toFixed(1)) });
             mostrarResultados(results);
             document.getElementById('assessmentSection').classList.add('hidden');
             document.getElementById('resultsSection').classList.remove('hidden');
@@ -1135,6 +1166,15 @@
                 document.getElementById('resultsSection').classList.remove('hidden');
             }
         }
+        /* Progreso: si la persona deja la página a medio camino, se registra cuántas preguntas respondió */
+        let ultimoProgreso = -1;
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState !== "hidden") return;
+            if (document.getElementById('assessmentSection').classList.contains('hidden')) return;
+            const n = document.querySelectorAll('#questionsContainer input[type=radio]:checked').length;
+            if (n !== ultimoProgreso) { ultimoProgreso = n; registrarVisita("progreso", { respondidas: n }); }
+        });
+        registrarVisita("visita");
     </script>
 </body>
 </html>
