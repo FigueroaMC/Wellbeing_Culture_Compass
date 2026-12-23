@@ -362,7 +362,7 @@
     <script>
         /* CONFIGURACIÓN — lo único que quizá tengas que tocar */
         const SUPABASE_URL = "https://tforsnpextacsjlvykrv.supabase.co";
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmb3JzbnBleHRhY3NqbHZ5a3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3Nzg1NzMsImV4cCI6MjEwNTM1NDU3M30.DCUCHGuPJR6K9kSRG0W4rf7VafUSZ4DyHjj2nvzGBvY";
+        const SUPABASE_KEY = "sb_publishable_3PE67mC3cOsxsPePnb4KJg_sZhNqikc";
         const TABLA = "leads_compass";
         const CAL_URL = "https://cal.com/paradigmab/conoce-nuestro-portafolio";
         /* En modo borrador no se guarda nada en Supabase ni se envían avisos.
@@ -784,7 +784,6 @@
                     method: 'POST',
                     headers: {
                         'apikey': SUPABASE_KEY,
-                        'Authorization': 'Bearer ' + SUPABASE_KEY,
                         'Content-Type': 'application/json',
                         'Prefer': 'return=minimal'
                     },
